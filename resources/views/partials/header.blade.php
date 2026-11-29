@@ -55,7 +55,7 @@
                 <li class="nav-item">
                     <span class="qik-paper-link qik-paper-link--weapon">
                         <span class="qik-link-shape"></span>
-                        <a class="qik-link-text"{!! aria_current('home', $activeNav) !!} href="{{ url('/') }}">Beranda</a>
+                        <a class="qik-link-text" href="{{ url('/') }}">Beranda</a>
                     </span>
                 </li>
                 <li class="nav-item">
