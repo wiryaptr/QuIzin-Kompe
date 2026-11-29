@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use App\Models\Question;
 use App\Models\Quiz;
 use Illuminate\Http\Request;
@@ -116,7 +117,7 @@ class QuestionController extends Controller
 
     private function authorizeQuiz(Quiz $quiz): void
     {
-        abort_if($quiz->user_id !== auth()->id(), 403);
+        abort_if($quiz->user_id !== Auth::id(), 403);
     }
 
     private function rules(): array

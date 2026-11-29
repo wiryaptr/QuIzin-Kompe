@@ -2,7 +2,7 @@
     $pageTitle = 'Kuis interaktif untuk kelas dan komunitas';
     $activeNav = 'home';
 ?>      
-@include('includes.header');
+@include('partials.header');
 
 <!DOCTYPE html>
 <html lang="en">
@@ -128,4 +128,4 @@
 </html>
 
 
-@include('includes.footer')
+@include('partials.footer')

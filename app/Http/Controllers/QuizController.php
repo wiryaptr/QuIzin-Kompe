@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Quiz;
 use Illuminate\Support\Facades\Gate;
@@ -13,7 +14,9 @@ class QuizController extends Controller
      */
     public function index()
     {
-        $quizzes = auth()->user()->quizzes()->withCount('questions')->latest()->paginate(10);
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $quizzes = $user->quizzes()->withCount('questions')->latest()->paginate(10);
 
         return view('quizzes.index', compact('quizzes'));
     }
@@ -36,7 +39,9 @@ class QuizController extends Controller
             'description' => ['nullable', 'string'],
         ]);
 
-        $quiz = auth()->user()->quizzes()->create($data);
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $quiz = $user->quizzes()->create($data);
 
         return redirect()->route('quizzes.show', $quiz)->with('success', 'Kuis berhasil dibuat.');
     }

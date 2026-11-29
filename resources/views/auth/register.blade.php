@@ -2,7 +2,7 @@
     $pageTitle = 'Daftar';$activeNav = 'register';
 @endphp
 
-@include('includes.header')
+@include('partials.header')
 
 <section class="qik-auth">
     <div class="container">
@@ -65,4 +65,4 @@
     </div>
 </section>
 
-@include('includes.footer')
+@include('partials.footer')
