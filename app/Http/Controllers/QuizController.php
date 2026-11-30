@@ -54,7 +54,12 @@ class QuizController extends Controller
         Gate::authorize('view', $quiz);
         $quiz->load('questions.options');
 
-        return view('quizzes.show', compact('quiz'));
+        $activeRoom = $quiz->rooms()
+        ->whereIn('status', ['waiting', 'active'])
+        ->latest()
+        ->first();
+
+        return view('quizzes.show', compact('quiz', 'activeRoom'));
     }
 
     /**
