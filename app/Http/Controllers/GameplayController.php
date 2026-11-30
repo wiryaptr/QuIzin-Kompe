@@ -6,31 +6,46 @@ use App\Models\Answer;
 use App\Models\Participant;
 use App\Models\Question;
 use App\Models\Room;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class GameplayController extends Controller
 {
-    /**
-     * Mengambil daftar soal dan opsi yang sudah diacak untuk room aktif.
-     */
-    public function questions(string $code): JsonResponse
+    public function questions(Request $request, string $code)
     {
         $room = Room::with(['quiz.questions.options'])
             ->where('code', strtoupper(trim($code)))
             ->first();
 
         if (! $room) {
-            return response()->json([
-                'message' => 'Room tidak ditemukan.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room tidak ditemukan.');
         }
 
-        if ($room->status !== 'active') {
-            return response()->json([
-                'message' => 'Permainan belum dimulai atau sudah berakhir.',
-            ], 422);
+        if ($room->status === 'waiting') {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Permainan belum dimulai.',
+                ], 422);
+            }
+
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('error', 'Permainan belum dimulai oleh host.');
+        }
+
+        if ($room->status === 'finished') {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Permainan sudah berakhir.',
+                ], 422);
+            }
+
+            return redirect()->route('rooms.leaderboard', $room->code);
         }
 
         $questions = $room->quiz?->questions ?? collect();
@@ -52,12 +67,43 @@ class GameplayController extends Controller
             ];
         });
 
-        return response()->json([
-            'data' => [
-                'room_code' => $room->code,
-                'status' => $room->status,
-                'questions' => $formattedQuestions,
-            ],
+        if ($request->wantsJson()) {
+            return response()->json([
+                'data' => [
+                    'room_code' => $room->code,
+                    'status' => $room->status,
+                    'questions' => $formattedQuestions,
+                ],
+            ]);
+        }
+
+        $participantId = $request->session()->get('participant_id');
+        $participant = $participantId
+            ? Participant::where('id', $participantId)->where('room_id', $room->id)->first()
+            : null;
+
+        $answeredQuestionIds = $participant
+            ? Answer::where('participant_id', $participant->id)->pluck('question_id')->toArray()
+            : [];
+
+        $remainingQuestions = $formattedQuestions->reject(function ($q) use ($answeredQuestionIds) {
+            return in_array($q['id'], $answeredQuestionIds, true);
+        })->values();
+
+        $currentQuestion = $remainingQuestions->first();
+        $totalQuestions = $formattedQuestions->count();
+        $answeredCount = count($answeredQuestionIds);
+
+        if ($totalQuestions > 0 && ! $currentQuestion) {
+            return redirect()->route('rooms.leaderboard', $room->code);
+        }
+
+        return view('rooms.play', [
+            'room' => $room,
+            'currentQuestion' => $currentQuestion,
+            'totalQuestions' => $totalQuestions,
+            'answeredCount' => $answeredCount,
+            'participant' => $participant,
         ]);
     }
 
@@ -65,8 +111,11 @@ class GameplayController extends Controller
      * Memeriksa jawaban, menghitung skor di server, menyimpan ke answers,
      * dan memperbarui total_score peserta.
      */
-    public function submitAnswer(Request $request, string $code): JsonResponse
+    public function submitAnswer(Request $request, string $code)
     {
+        $participantIdInput = $request->input('participant_id') ?? $request->session()->get('participant_id');
+        $request->merge(['participant_id' => $participantIdInput]);
+
         $validated = $request->validate([
             'participant_id' => ['required', 'integer', 'exists:participants,id'],
             'question_id' => ['required', 'integer', 'exists:questions,id'],
@@ -77,15 +126,24 @@ class GameplayController extends Controller
         $room = Room::where('code', strtoupper(trim($code)))->first();
 
         if (! $room) {
-            return response()->json([
-                'message' => 'Room tidak ditemukan.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room tidak ditemukan.');
         }
 
         if ($room->status !== 'active') {
-            return response()->json([
-                'message' => 'Room tidak dalam status aktif.',
-            ], 422);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak dalam status aktif.',
+                ], 422);
+            }
+
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('error', 'Room tidak dalam status aktif.');
         }
 
         $participant = Participant::where('id', $validated['participant_id'])
@@ -93,36 +151,51 @@ class GameplayController extends Controller
             ->first();
 
         if (! $participant) {
-            return response()->json([
-                'message' => 'Peserta tidak terdaftar di room ini.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Peserta tidak terdaftar di room ini.',
+                ], 404);
+            }
+
+            return back()->with('error', 'Peserta tidak terdaftar di room ini.');
         }
 
         $question = Question::with('options')->find($validated['question_id']);
 
-        if (! $question) {
-            return response()->json([
-                'message' => 'Soal tidak ditemukan.',
-            ], 404);
+        if (! $question || ($room->quiz_id && (int) $question->quiz_id !== (int) $room->quiz_id)) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Soal tidak ditemukan atau tidak sesuai dengan kuis room ini.',
+                ], 404);
+            }
+
+            return back()->with('error', 'Soal tidak ditemukan pada kuis ini.');
         }
 
-        // Cegah peserta menjawab soal yang sama dua kali di room ini
         $alreadyAnswered = Answer::where('participant_id', $participant->id)
             ->where('question_id', $question->id)
             ->exists();
 
         if ($alreadyAnswered) {
-            return response()->json([
-                'message' => 'Soal ini sudah pernah dijawab oleh peserta.',
-            ], 422);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Soal ini sudah pernah dijawab oleh peserta.',
+                ], 422);
+            }
+
+            return back()->with('error', 'Soal ini sudah pernah dijawab.');
         }
 
         $selectedOption = $question->options->firstWhere('id', $validated['option_id']);
 
         if (! $selectedOption) {
-            return response()->json([
-                'message' => 'Opsi jawaban tidak sesuai dengan soal yang dipilih.',
-            ], 422);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Opsi jawaban tidak sesuai dengan soal yang dipilih.',
+                ], 422);
+            }
+
+            return back()->with('error', 'Opsi jawaban tidak sesuai dengan soal.');
         }
 
         $isCorrect = (bool) ($selectedOption->is_correct ?? false);
@@ -165,14 +238,23 @@ class GameplayController extends Controller
             ];
         });
 
-        return response()->json([
-            'message' => $isCorrect ? 'Jawaban benar!' : 'Jawaban kurang tepat.',
-            'data' => [
-                'is_correct' => $isCorrect,
-                'points_earned' => $earnedPoints,
-                'total_score' => $result['participant']->total_score,
-                'answer' => $result['answer'],
-            ],
-        ], 201);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => $isCorrect ? 'Jawaban benar!' : 'Jawaban kurang tepat.',
+                'data' => [
+                    'is_correct' => $isCorrect,
+                    'points_earned' => $earnedPoints,
+                    'total_score' => $result['participant']->total_score,
+                    'answer' => $result['answer'],
+                ],
+            ], 201);
+        }
+
+        $feedbackMessage = $isCorrect
+            ? "Jawaban benar! +{$earnedPoints} poin."
+            : 'Jawaban kurang tepat. (0 poin)';
+
+        return redirect()->route('rooms.questions', $room->code)
+            ->with($isCorrect ? 'success' : 'error', $feedbackMessage);
     }
 }

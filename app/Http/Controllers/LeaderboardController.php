@@ -10,21 +10,31 @@ use Illuminate\Http\Request;
 class LeaderboardController extends Controller
 {
     /**
-     * Menampilkan leaderboard peserta dalam satu room berdasarkan kode room.
+     * Menampilkan leaderboard peserta dalam satu room berdasarkan kode room
+     * (mendukung tampilan web Blade maupun respons JSON).
      */
-    public function roomLeaderboard(string $code): JsonResponse
+    public function roomLeaderboard(Request $request, string $code)
     {
         $room = Room::with('quiz:id,title')
             ->where('code', strtoupper(trim($code)))
             ->first();
 
         if (! $room) {
-            return response()->json([
-                'message' => 'Room tidak ditemukan.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room tidak ditemukan.');
         }
 
-        $participants = Participant::where('room_id', $room->id)
+        if ($room->status === 'waiting' && ! $request->wantsJson()) {
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('error', 'Permainan belum dimulai.');
+        }
+
+        $leaderboard = Participant::where('room_id', $room->id)
             ->withSum('answers as total_response_time_ms', 'response_time_ms')
             ->withCount([
                 'answers as correct_answers_count' => function ($query) {
@@ -50,16 +60,26 @@ class LeaderboardController extends Controller
                 ];
             });
 
-        return response()->json([
-            'data' => [
-                'room' => [
-                    'id' => $room->id,
-                    'code' => $room->code,
-                    'status' => $room->status,
-                    'quiz_title' => $room->quiz?->title,
+        if ($request->wantsJson()) {
+            return response()->json([
+                'data' => [
+                    'room' => [
+                        'id' => $room->id,
+                        'code' => $room->code,
+                        'status' => $room->status,
+                        'quiz_title' => $room->quiz?->title,
+                    ],
+                    'leaderboard' => $leaderboard,
                 ],
-                'leaderboard' => $participants,
-            ],
+            ]);
+        }
+
+        $currentParticipantId = $request->session()->get('participant_id');
+
+        return view('rooms.leaderboard', [
+            'room' => $room,
+            'leaderboard' => $leaderboard,
+            'currentParticipantId' => $currentParticipantId,
         ]);
     }
 

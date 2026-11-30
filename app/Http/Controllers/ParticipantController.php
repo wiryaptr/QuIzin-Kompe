@@ -10,60 +10,151 @@ use Illuminate\Http\Request;
 class ParticipantController extends Controller
 {
     /**
-     * Masuk ke room menggunakan kode room dan nickname (support guest & user login).
+     * Validasi kode room dan arahkan ke halaman pengisian nickname.
      */
-    public function join(Request $request): JsonResponse
+    public function join(Request $request)
     {
         $validated = $request->validate([
             'code' => ['required', 'string', 'max:20'],
-            'nickname' => ['required', 'string', 'min:2', 'max:30'],
-            'user_id' => ['nullable', 'integer', 'exists:users,id'],
         ]);
 
         $code = strtoupper(trim($validated['code']));
-        $nickname = trim($validated['nickname']);
-        $userId = $request->user()?->id ?? ($validated['user_id'] ?? null);
-
         $room = Room::where('code', $code)->first();
 
         if (! $room) {
-            return response()->json([
-                'message' => 'Room tidak ditemukan.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            return back()->withInput()->with('error', 'Room tidak ditemukan.');
         }
 
         if ($room->status !== 'waiting') {
-            return response()->json([
-                'message' => 'Room sudah dimulai atau sudah berakhir.',
-            ], 422);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room sudah dimulai atau sudah berakhir.',
+                ], 422);
+            }
+
+            return back()->withInput()->with('error', 'Room sudah dimulai atau sudah berakhir.');
         }
 
-        // Cegah nickname kembar di room yang sama
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Kode room valid. Silakan isi username.',
+                'data' => [
+                    'room' => $room,
+                    'next_url' => route('rooms.nickname', $room->code),
+                ],
+            ]);
+        }
+
+        return redirect()->route('rooms.nickname', $room->code);
+    }
+
+    /**
+     * Menampilkan halaman form pengisian nickname peserta.
+     */
+    public function nicknameForm(Request $request, string $code)
+    {
+        $room = Room::with('quiz:id,title')->where('code', strtoupper(trim($code)))->first();
+
+        if (! $room) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room tidak ditemukan.');
+        }
+
+        if ($room->status !== 'waiting') {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room sudah dimulai atau sudah berakhir.',
+                ], 422);
+            }
+
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('error', 'Room sudah dimulai atau sudah berakhir.');
+        }
+
+        $defaultNickname = $request->user()?->name ?? '';
+
+        return view('rooms.nickname', compact('room', 'defaultNickname'));
+    }
+
+    /**
+     * Menyimpan data peserta ke room lalu mengarahkan ke lobby.
+     */
+    public function storeNickname(Request $request, string $code)
+    {
+        $room = Room::where('code', strtoupper(trim($code)))->first();
+
+        if (! $room) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room tidak ditemukan.');
+        }
+
+        if ($room->status !== 'waiting') {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room sudah dimulai atau sudah berakhir.',
+                ], 422);
+            }
+
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('error', 'Room sudah dimulai atau sudah berakhir.');
+        }
+
+        $validated = $request->validate([
+            'nickname' => ['required', 'string', 'min:2', 'max:30'],
+        ]);
+
+        $nickname = trim($validated['nickname']);
+        $userId = $request->user()?->id;
+
+        if ($userId) {
+            $existing = Participant::where('room_id', $room->id)
+                ->where('user_id', $userId)
+                ->first();
+
+            if ($existing) {
+                $takenByOther = Participant::where('room_id', $room->id)
+                    ->where('id', '!=', $existing->id)
+                    ->whereRaw('LOWER(nickname) = ?', [strtolower($nickname)])
+                    ->exists();
+
+                if ($takenByOther) {
+                    return back()->withInput()->with('error', 'Username sudah dipakai peserta lain di room ini.');
+                }
+
+                $existing->update(['nickname' => $nickname]);
+
+                session([
+                    'participant_id' => $existing->id,
+                    'room_code' => $room->code,
+                ]);
+
+                return redirect()->route('rooms.lobby', $room->code)
+                    ->with('success', 'Berhasil masuk ke lobby sebagai ' . $nickname . '.');
+            }
+        }
+
         $nicknameExists = Participant::where('room_id', $room->id)
             ->whereRaw('LOWER(nickname) = ?', [strtolower($nickname)])
             ->exists();
 
         if ($nicknameExists) {
-            return response()->json([
-                'message' => 'Nickname sudah dipakai peserta lain di room ini.',
-            ], 422);
-        }
-
-        // Jika user login sudah pernah join room yang sama, kembalikan data peserta yang ada
-        if ($userId) {
-            $existingUserParticipant = Participant::where('room_id', $room->id)
-                ->where('user_id', $userId)
-                ->first();
-
-            if ($existingUserParticipant) {
-                return response()->json([
-                    'message' => 'Kamu sudah terdaftar di room ini.',
-                    'data' => [
-                        'room' => $room,
-                        'participant' => $existingUserParticipant,
-                    ],
-                ]);
-            }
+            return back()->withInput()->with('error', 'Username sudah dipakai peserta lain di room ini.');
         }
 
         $participant = Participant::create([
@@ -73,13 +164,23 @@ class ParticipantController extends Controller
             'total_score' => 0,
         ]);
 
-        return response()->json([
-            'message' => 'Berhasil masuk ke room.',
-            'data' => [
-                'room' => $room,
-                'participant' => $participant,
-            ],
-        ], 201);
+        session([
+            'participant_id' => $participant->id,
+            'room_code' => $room->code,
+        ]);
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Berhasil masuk ke room.',
+                'data' => [
+                    'room' => $room,
+                    'participant' => $participant,
+                ],
+            ], 201);
+        }
+
+        return redirect()->route('rooms.lobby', $room->code)
+            ->with('success', 'Berhasil masuk ke lobby sebagai ' . $nickname . '.');
     }
 
     /**

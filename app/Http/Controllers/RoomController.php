@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Participant;
 use App\Models\Room;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -13,7 +11,7 @@ class RoomController extends Controller
     /**
      * Membuat room baru dengan kode unik dan status awal 'waiting'.
      */
-    public function store(Request $request): JsonResponse
+    public function store(Request $request)
     {
         $validated = $request->validate([
             'quiz_id' => ['required', 'integer', 'exists:quizzes,id'],
@@ -23,9 +21,13 @@ class RoomController extends Controller
         $hostId = $validated['host_id'] ?? $request->user()?->id;
 
         if (! $hostId) {
-            return response()->json([
-                'message' => 'host_id wajib diisi atau pengguna harus login.',
-            ], 422);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'host_id wajib diisi atau pengguna harus login.',
+                ], 422);
+            }
+
+            return back()->with('error', 'Pengguna harus login untuk membuat room.');
         }
 
         $room = Room::create([
@@ -37,16 +39,21 @@ class RoomController extends Controller
             'ended_at' => null,
         ]);
 
-        return response()->json([
-            'message' => 'Room berhasil dibuat.',
-            'data' => $room,
-        ], 201);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Room berhasil dibuat.',
+                'data' => $room,
+            ], 201);
+        }
+
+        return redirect()->route('rooms.lobby', $room->code)
+            ->with('success', 'Room berhasil dibuat.');
     }
 
     /**
-     * Mengambil data lobby room beserta daftar peserta yang sudah masuk.
+     * Menampilkan halaman lobby room beserta daftar peserta / leaderboard.
      */
-    public function lobby(string $code): JsonResponse
+    public function lobby(Request $request, string $code)
     {
         $room = Room::with([
             'quiz:id,title,description',
@@ -54,40 +61,61 @@ class RoomController extends Controller
                 $query->select('id', 'room_id', 'user_id', 'nickname', 'total_score', 'created_at')
                     ->orderBy('created_at');
             },
-        ])->where('code', strtoupper($code))->first();
+        ])->where('code', strtoupper(trim($code)))->first();
 
         if (! $room) {
-            return response()->json([
-                'message' => 'Room dengan kode tersebut tidak ditemukan.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room dengan kode tersebut tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room dengan kode tersebut tidak ditemukan.');
         }
 
-        return response()->json([
-            'data' => [
-                'room' => $room,
-                'participants' => $room->participants,
-                'participant_count' => $room->participants->count(),
-            ],
-        ]);
+        $participants = $room->status === 'waiting'
+            ? $room->participants
+            : $room->participants->sortByDesc('total_score')->values();
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'data' => [
+                    'room' => $room,
+                    'participants' => $participants,
+                    'participant_count' => $participants->count(),
+                ],
+            ]);
+        }
+
+        return view('rooms.lobby', compact('room', 'participants'));
     }
 
     /**
      * Mengubah status room menjadi 'active' (memulai permainan).
      */
-    public function start(string $code): JsonResponse
+    public function start(Request $request, string $code)
     {
-        $room = Room::where('code', strtoupper($code))->first();
+        $room = Room::where('code', strtoupper(trim($code)))->first();
 
         if (! $room) {
-            return response()->json([
-                'message' => 'Room tidak ditemukan.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room tidak ditemukan.');
         }
 
         if ($room->status === 'finished') {
-            return response()->json([
-                'message' => 'Room sudah selesai dan tidak dapat dimulai ulang.',
-            ], 422);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room sudah selesai dan tidak dapat dimulai ulang.',
+                ], 422);
+            }
+
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('error', 'Room sudah selesai dan tidak dapat dimulai ulang.');
         }
 
         $room->update([
@@ -95,23 +123,58 @@ class RoomController extends Controller
             'started_at' => $room->started_at ?? now(),
         ]);
 
-        return response()->json([
-            'message' => 'Permainan dimulai.',
-            'data' => $room->fresh(),
-        ]);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Permainan dimulai.',
+                'data' => $room->fresh(),
+            ]);
+        }
+
+        return redirect()->route('rooms.lobby', $room->code)
+            ->with('success', 'Permainan dimulai.');
+    }
+
+    /**
+     * Menampilkan halaman menjawab kuis untuk peserta saat room berstatus 'active'.
+     */
+    public function play(string $code)
+    {
+        $room = Room::with(['quiz.questions.options'])
+            ->where('code', strtoupper(trim($code)))
+            ->first();
+
+        if (! $room) {
+            abort(404, 'Room tidak ditemukan.');
+        }
+
+        if ($room->status === 'waiting') {
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('error', 'Permainan belum dimulai oleh host.');
+        }
+
+        if ($room->status === 'finished') {
+            return redirect()->route('rooms.lobby', $room->code)
+                ->with('info', 'Permainan sudah berakhir.');
+        }
+
+        return view('rooms.play', compact('room'));
     }
 
     /**
      * Mengubah status room menjadi 'finished' (mengakhiri permainan).
      */
-    public function finish(string $code): JsonResponse
+    public function finish(Request $request, string $code)
     {
-        $room = Room::where('code', strtoupper($code))->first();
+        $room = Room::where('code', strtoupper(trim($code)))->first();
 
         if (! $room) {
-            return response()->json([
-                'message' => 'Room tidak ditemukan.',
-            ], 404);
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'message' => 'Room tidak ditemukan.',
+                ], 404);
+            }
+
+            abort(404, 'Room tidak ditemukan.');
         }
 
         $room->update([
@@ -119,10 +182,15 @@ class RoomController extends Controller
             'ended_at' => now(),
         ]);
 
-        return response()->json([
-            'message' => 'Permainan telah diakhiri.',
-            'data' => $room->fresh(),
-        ]);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Permainan telah diakhiri.',
+                'data' => $room->fresh(),
+            ]);
+        }
+
+        return redirect()->route('rooms.lobby', $room->code)
+            ->with('success', 'Permainan telah diakhiri.');
     }
 
     /**
