@@ -45,6 +45,14 @@
     --font-valve-pulp: 'Valve Pulp', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+[id] {
+    scroll-margin-top: 96px;
+}
+
 h1, h2, h3, .qik-brand, .qik-display, .qik-h2 {
     font-family: var(--font-valve-oracle);
 }
@@ -155,12 +163,16 @@ a { font-family: var(--font-jost);}
 
 
 /* ---------- Navbar ---------- */
-.qik-navbar { 
+.qik-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
     isolation: isolate;
     padding: .75rem 0 0rem;
 }
-.qik-navbar::before { 
-    content:"";
+
+.qik-navbar::before {
+    content: "";
     position: absolute;
     z-index: -1;
     left: 0;
@@ -168,10 +180,27 @@ a { font-family: var(--font-jost);}
     top: 0;
     bottom: -39px;
     pointer-events: none;
-    background: url('../assets/img/navbar-bg.png') no-repeat center bottom / max(105%, 1920px) 112px,
-    linear-gradient(var(--dl-black), var(--dl-black)) no-repeat left top / 100% max(0px, calc(100% - 80px));
+    background:
+        url('../assets/img/navbar-bg.png') no-repeat center bottom / max(105%, 1920px) 112px,
+        linear-gradient(var(--dl-black), var(--dl-black)) no-repeat left top / 100% max(0px, calc(100% - 80px));
 }
-.qik-navbar .navbar-nav { gap: 1rem; align-items: center; margin-left: 1.25rem; margin-top: 1rem;}
+
+.qik-navbar .navbar-nav {
+    gap: 1rem;
+    align-items: center;
+    margin-left: 1.25rem;
+    margin-top: 1rem;
+}
+
+/* Tambah jarak vertikal antara bar atas (Masuk/Daftar) dan kotak input kode room */
+.qik-hero {
+    padding-top: clamp(3.5rem, 6.5vw, 5.5rem);
+    padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.qik-stack {
+    margin-top: clamp(1rem, 2.5vw, 2.25rem);
+}
 
 /* ----- Brand ----- */
 .qik-brand-link {
