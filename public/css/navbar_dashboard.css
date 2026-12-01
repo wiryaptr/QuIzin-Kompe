@@ -1,0 +1,234 @@
+/* ---------- Search Bar (Dark Textured Box with Orange Border) ---------- */
+.qik-search-box {
+    display: flex;
+    align-items: center;
+    background-color: color-mix(in srgb, #5b5b5c 70%, transparent); /* Warna dasar abu-abu gelap */
+    /* Tekstur bintik/speckle halus menggunakan radial-gradient */
+    background-size: 22px 22px, 16px 16px;
+    background-position: 0 0, 8px 10px;
+    border: 3px solid var(--dl-orange, #c88d46); /* Bingkai oranye/emas */
+    border-radius: 0; /* Sudut tajam persegi panjang */
+    width: 100%;
+    max-width: 280px;
+    height: 44px;
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.qik-search-box:focus-within {
+    background-color: #656567;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dl-york) 40%, transparent);
+}
+
+.qik-search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--font-jost);
+    font-size: 1.15rem;
+    color: #ffffff;
+    outline: none;
+}
+
+.qik-search-input::placeholder {
+    color: #f2f2f2;
+    font-style: italic;
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+/* Tombol ikon kaca pembesar menyatu di sisi kanan tanpa garis pemisah kaku */
+.qik-search-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0 0.85rem;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.qik-search-btn:hover {
+    color: color-mix(in srgb, var(--dl-orange) 70%, transparent);
+    transform: scale(1.08);
+}
+
+
+/* ---------- Floating Slide-Out Profile Drawer ---------- */
+.qik-profile-drawer {
+    position: fixed;
+    top: 118px;
+    right: 0;
+    z-index: 1040;
+    display: flex;
+    align-items: flex-start;
+
+    transform: translateX(260px);   
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qik-profile-drawer.is-open .qik-profile-tab {
+    z-index: 1;
+    transform: translateX(10px);
+}
+
+.qik-profile-drawer.is-open {
+    transform: translateX(0);
+}
+
+/* Tab Lingkaran Ikon User di Sisi Kanan Panel */
+.qik-profile-tab {
+    position: absolute; /* CHANGED: positioned relative to panel */
+    top: 14px; /* CHANGED */
+    left: -64px; /* CHANGED: protrudes out to the left when closed */
+    z-index: 3; /* CHANGED: on top when closed */
+    padding: 6px 14px 6px 6px;
+    background: var(--dl-orange);
+    border: none;
+    border-radius: 999px 0 0 999px;
+    cursor: pointer;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); /* CHANGED */
+}
+.qik-profile-tab:hover {
+    transform: translateX(-3px);
+}
+
+.qik-profile-tab-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--dl-ivory);
+    color: var(--dl-black);
+    font-size: 1.7rem;
+    margin-right: 42px;
+}
+
+/* Badan Panel Kertas */
+.qik-profile-panel {
+    position: relative;
+    width: 260px;
+    z-index: 1;
+    filter: drop-shadow(-3px 4px 0 rgba(0, 0, 0, 0.32));
+}
+
+/* Layer kertas belakang */
+.qik-profile-sheet-back {
+    position: absolute; 
+    top: 0px; 
+    bottom: 0; 
+    left: 0; 
+    width: 24px; 
+    background: var(--dl-paper-2); 
+    clip-path: polygon(0 0%, 100% 0, 100% 100%, 0 100%); 
+    z-index: 1; 
+}
+
+/* Kartu Kertas Utama */
+.qik-profile-card {
+    position: relative;
+    z-index: 2;
+    background: var(--dl-paper); 
+    clip-path: polygon(4.2% 0%, 100% 0.8%, 97.5% 98.5%, 0% 100%); 
+    padding: 1.15rem 1.45rem 1.35rem 1.25rem; 
+    color: var(--dl-black);
+}
+
+.qik-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.qik-profile-avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--dl-ivory);
+    color: var(--dl-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+}
+
+.qik-profile-meta {
+    overflow: hidden;
+}
+
+.qik-profile-name {
+    font-family: var(--font-valve-oracle);
+    font-weight: 700;
+    font-style: bold;
+    font-size: 1.4rem;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.qik-profile-username {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    color: #5c5346;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.qik-profile-divider {
+    margin: 0.65rem 0;
+    border: 0;
+    border-top: 2px solid rgba(24, 24, 24, 0.75);
+    opacity: 1;
+}
+
+.qik-profile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.qik-profile-link {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--dl-black, #181818);
+    text-decoration: none;
+    padding: 0.2rem 0.35rem;
+    transition: transform 0.12s ease, color 0.12s ease;
+}
+.qik-profile-link:hover {
+    color: var(--dl-orange, #d95d24);
+    transform: translateX(3px);
+}
+
+/* Tombol KELUAR */
+.qik-profile-logout {
+    display: inline-block;
+    background: var(--dl-orange);
+    color: var(--dl-ivory);
+    border: none;
+    padding: 0.15rem 0.75rem;
+    font-family: var(--font-valve-pulp);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transform: rotate(-2deg);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+.qik-profile-logout:hover {
+    font-size: 1.15rem;
+    transform: scale(1.2) rotate(-1.1px);
+    background: var(--dl-ivory);
+    color: var(--dl-orange);
+}

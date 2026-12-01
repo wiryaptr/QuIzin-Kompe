@@ -2,7 +2,7 @@
     $pageTitle = 'Daftar';$activeNav = 'register';
 @endphp
 
-@include('partials.header')
+@include('partials.navbar_auth')
 
 <section class="qik-auth">
     <div class="container">

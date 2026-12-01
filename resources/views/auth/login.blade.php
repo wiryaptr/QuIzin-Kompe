@@ -3,7 +3,7 @@
     $activeNav = 'login';
 @endphp
 
-@include('partials.header')
+@include('partials.navbar_auth')
 
 <section class="qik-auth">
     <div class="container">
@@ -59,7 +59,7 @@
                     Belum punya akun? <a href="{{ route('register') }}">Daftar</a>
                 </p>
                 <p class="text-center small qik-form-note mb-0">
-                    Hanya ingin bermain? Masukkan kode room di <a href="{{ url('/') }}">beranda</a>.
+                    Hanya ingin bermain? Masukkan kode room di <a href="{{ url('/') }}">Halaman Utama</a>.
                 </p>
             </div>
         </div>

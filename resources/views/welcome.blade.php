@@ -2,7 +2,7 @@
 $pageTitle = 'Kuis interaktif untuk kelas dan komunitas';
 $activeNav = 'home';
 ?>
-@include('partials.header');
+@include('partials.navbar_welcome');
 
 <!DOCTYPE html>
 <html lang="en">
@@ -27,8 +27,8 @@ $activeNav = 'home';
                         Daftar dulu, kuis pertamamu siap dalam beberapa menit.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
-                        <a class="btn" href="<?= url('auth/register.php') ?>">Buat kuis</a>
-                        <a class="btn" href="#cara-main">Cari kuis</a>
+                        <a class="btn" {!! aria_current('login', $activeNav) !!} href="{{ url('/login') }}">Buat kuis</a>
+                        <a class="btn" {!! aria_current('login', $activeNav) !!} href="{{ url('/login') }}">Cari kuis</a>
                     </div>
                 </div>
 
@@ -41,7 +41,6 @@ $activeNav = 'home';
                                 <h2 class="qik-form-title">Masuk ke room</h2>
                                 <p class="qik-form-hint">Kode room dibagikan oleh host.</p>
 
-                                {{-- TARUH PESAN ERROR DI SINI --}}
                                 @if (session('error'))
                                 <p class="qik-form-error">{{ session('error') }}</p>
                                 @endif
