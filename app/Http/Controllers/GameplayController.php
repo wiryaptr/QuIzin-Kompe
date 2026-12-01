@@ -8,6 +8,7 @@ use App\Models\Question;
 use App\Models\Room;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 
 class GameplayController extends Controller
 {
@@ -45,13 +46,30 @@ class GameplayController extends Controller
                 ], 422);
             }
 
-            return redirect()->route('rooms.leaderboard', $room->code);
+            $pidQuery = $request->query('pid');
+            return redirect()->route(
+                'rooms.leaderboard',
+                $pidQuery ? ['code' => $room->code, 'pid' => $pidQuery] : ['code' => $room->code]
+            );
         }
 
-        $questions = $room->quiz?->questions ?? collect();
+        $participantId = $request->query('pid') ?? $request->session()->get('participant_id');
+        $participant = $participantId
+            ? Participant::where('id', (int) $participantId)->where('room_id', $room->id)->first()
+            : null;
 
-        $formattedQuestions = $questions->shuffle()->values()->map(function ($question) {
-            $options = $question->options->shuffle()->values()->map(function ($option) {
+        $questions = ($room->quiz?->questions ?? collect())->sortBy('id')->values();
+        $participantSeed = crc32($room->code . ':participant:' . ($participant?->id ?? 0));
+
+        // Acak urutan soal secara deterministik per peserta (tidak berubah saat reload)
+        $shuffledQuestions = $this->seededShuffle($questions, $participantSeed);
+
+        $formattedQuestions = $shuffledQuestions->map(function ($question, $qIndex) use ($participantSeed) {
+            $options = $question->options->sortBy('id')->values();
+            $optSeed = crc32($participantSeed . ':q:' . (int) $question->id . ':' . $qIndex);
+            $shuffledOptions = $this->seededShuffle($options, $optSeed);
+
+            $mappedOptions = $shuffledOptions->map(function ($option) {
                 return [
                     'id' => $option->id,
                     'option_text' => $option->option_text ?? $option->text ?? $option->label ?? null,
@@ -63,24 +81,44 @@ class GameplayController extends Controller
                 'question_text' => $question->question_text ?? $question->prompt ?? $question->text ?? null,
                 'time_limit' => $question->time_limit ?? 30,
                 'base_points' => $question->points ?? 100,
-                'options' => $options,
+                'options' => $mappedOptions,
             ];
-        });
+        })->values();
 
         if ($request->wantsJson()) {
+            $answeredIdsJson = $participant
+                ? Answer::where('participant_id', $participant->id)->pluck('question_id')->map(fn($id) => (int) $id)->toArray()
+                : [];
+
+            $remainingJson = $formattedQuestions->reject(function ($q) use ($answeredIdsJson) {
+                return in_array((int) $q['id'], $answeredIdsJson, true);
+            })->values();
+
+            $totalCount = $formattedQuestions->count();
+            $answeredCountJson = count($answeredIdsJson);
+            $nextQuestion = $remainingJson->first();
+            $isCompleted = $participant && $totalCount > 0 && ! $nextQuestion;
+
             return response()->json([
                 'data' => [
                     'room_code' => $room->code,
                     'status' => $room->status,
+                    'participant' => $participant ? [
+                        'id' => $participant->id,
+                        'nickname' => $participant->nickname,
+                        'total_score' => (int) $participant->total_score,
+                    ] : null,
+                    'total_questions' => $totalCount,
+                    'answered_count' => $answeredCountJson,
+                    'is_completed' => $isCompleted,
+                    'leaderboard_url' => $participant
+                        ? route('rooms.leaderboard', ['code' => $room->code, 'pid' => $participant->id])
+                        : route('rooms.leaderboard', ['code' => $room->code]),
+                    'current_question' => $nextQuestion,
                     'questions' => $formattedQuestions,
                 ],
             ]);
         }
-
-        $participantId = $request->session()->get('participant_id');
-        $participant = $participantId
-            ? Participant::where('id', $participantId)->where('room_id', $room->id)->first()
-            : null;
 
         $answeredQuestionIds = $participant
             ? Answer::where('participant_id', $participant->id)->pluck('question_id')->toArray()
@@ -94,8 +132,11 @@ class GameplayController extends Controller
         $totalQuestions = $formattedQuestions->count();
         $answeredCount = count($answeredQuestionIds);
 
-        if ($totalQuestions > 0 && ! $currentQuestion) {
-            return redirect()->route('rooms.leaderboard', $room->code);
+        if ($participant && $totalQuestions > 0 && ! $currentQuestion) {
+            return redirect()->route('rooms.leaderboard', [
+                'code' => $room->code,
+                'pid' => $participant->id,
+            ]);
         }
 
         return view('rooms.play', [
@@ -146,7 +187,7 @@ class GameplayController extends Controller
                 ->with('error', 'Room tidak dalam status aktif.');
         }
 
-        $participant = Participant::where('id', $validated['participant_id'])
+        $participant = Participant::where('id', (int) $validated['participant_id'])
             ->where('room_id', $room->id)
             ->first();
 
@@ -183,7 +224,10 @@ class GameplayController extends Controller
                 ], 422);
             }
 
-            return back()->with('error', 'Soal ini sudah pernah dijawab.');
+            return redirect()->route('rooms.questions', [
+                'code' => $room->code,
+                'pid' => $participant->id,
+            ])->with('error', 'Soal ini sudah pernah dijawab.');
         }
 
         $selectedOption = $question->options->firstWhere('id', $validated['option_id']);
@@ -238,23 +282,57 @@ class GameplayController extends Controller
             ];
         });
 
+        $feedbackMessage = $isCorrect
+            ? "Jawaban benar! +{$earnedPoints} poin."
+            : 'Jawaban kurang tepat. (0 poin)';
+
         if ($request->wantsJson()) {
+            $totalQuestions = $room->quiz?->questions()->count() ?? 0;
+            $answeredCount = Answer::where('participant_id', $participant->id)->count();
+            $isCompleted = $totalQuestions > 0 && $answeredCount >= $totalQuestions;
+
             return response()->json([
-                'message' => $isCorrect ? 'Jawaban benar!' : 'Jawaban kurang tepat.',
+                'message' => $feedbackMessage,
                 'data' => [
                     'is_correct' => $isCorrect,
                     'points_earned' => $earnedPoints,
-                    'total_score' => $result['participant']->total_score,
+                    'total_score' => (int) $result['participant']->total_score,
+                    'answered_count' => $answeredCount,
+                    'total_questions' => $totalQuestions,
+                    'is_completed' => $isCompleted,
+                    'leaderboard_url' => route('rooms.leaderboard', [
+                        'code' => $room->code,
+                        'pid' => $participant->id,
+                    ]),
                     'answer' => $result['answer'],
                 ],
             ], 201);
         }
 
-        $feedbackMessage = $isCorrect
-            ? "Jawaban benar! +{$earnedPoints} poin."
-            : 'Jawaban kurang tepat. (0 poin)';
+        return redirect()->route('rooms.questions', [
+            'code' => $room->code,
+            'pid' => $participant->id,
+        ])->with($isCorrect ? 'success' : 'error', $feedbackMessage);
+    }
 
-        return redirect()->route('rooms.questions', $room->code)
-            ->with($isCorrect ? 'success' : 'error', $feedbackMessage);
+    /**
+     * Mengacak koleksi secara deterministik menggunakan seed integer (Fisher-Yates).
+     */
+
+    private function seededShuffle(Collection $collection, int $seed): Collection
+    {
+        $items = $collection->values()->all();
+        $count = count($items);
+        $state = ($seed & 0x7fffffff) ?: 1;
+
+        for ($i = $count - 1; $i > 0; $i--) {
+            $state = (1103515245 * $state + 12345) & 0x7fffffff;
+            $j = $state % ($i + 1);
+            $tmp = $items[$i];
+            $items[$i] = $items[$j];
+            $items[$j] = $tmp;
+        }
+
+        return collect($items)->values();
     }
 }

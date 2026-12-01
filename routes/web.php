@@ -63,3 +63,5 @@ Route::get('/history/{userId?}', [LeaderboardController::class, 'userHistory'])-
 Route::get('/rooms/join-code', function () {
     return view('rooms.join-code'); // sesuaikan dengan nama file blade kamu
 })->name('rooms.join-code');
+
+Route::post('/rooms/{code}/leave', [RoomController::class, 'leave'])->name('rooms.leave');

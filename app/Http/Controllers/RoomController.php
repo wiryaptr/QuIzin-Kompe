@@ -134,6 +134,22 @@ class RoomController extends Controller
             ->with('success', 'Permainan dimulai.');
     }
 
+    public function leave(Request $request, string $code)
+    {
+        $room = Room::where('code', strtoupper($code))->firstOrFail();
+        $participantId = $request->session()->get('participant_id');
+
+        if ($participantId && $room->status === 'waiting') {
+            $room->participants()
+                ->whereKey($participantId)
+                ->delete();
+        }
+
+        $request->session()->forget(['participant_id', 'nickname', 'room_code']);
+
+        return redirect('/')->with('success', 'Kamu telah keluar dari room.');
+    }
+
     /**
      * Menampilkan halaman menjawab kuis untuk peserta saat room berstatus 'active'.
      */

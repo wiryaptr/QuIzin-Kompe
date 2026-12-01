@@ -15,7 +15,7 @@ class LeaderboardController extends Controller
      */
     public function roomLeaderboard(Request $request, string $code)
     {
-        $room = Room::with('quiz:id,title')
+        $room = Room::with(['quiz:id,title', 'quiz.questions:id,quiz_id'])
             ->where('code', strtoupper(trim($code)))
             ->first();
 
@@ -34,6 +34,8 @@ class LeaderboardController extends Controller
                 ->with('error', 'Permainan belum dimulai.');
         }
 
+        $totalQuestions = $room->quiz?->questions?->count() ?? 0;
+
         $leaderboard = Participant::where('room_id', $room->id)
             ->withSum('answers as total_response_time_ms', 'response_time_ms')
             ->withCount([
@@ -47,18 +49,22 @@ class LeaderboardController extends Controller
             ->orderBy('created_at')
             ->get()
             ->values()
-            ->map(function ($participant, $index) {
+            ->map(function ($participant, $index) use ($totalQuestions) {
                 return [
                     'rank' => $index + 1,
-                    'participant_id' => $participant->id,
+                    'participant_id' => (int) $participant->id,
                     'user_id' => $participant->user_id,
                     'nickname' => $participant->nickname,
                     'total_score' => (int) $participant->total_score,
                     'correct_answers' => (int) ($participant->correct_answers_count ?? 0),
                     'answered_questions' => (int) ($participant->answered_questions_count ?? 0),
+                    'total_questions' => $totalQuestions,
                     'total_response_time_ms' => (int) ($participant->total_response_time_ms ?? 0),
                 ];
             });
+
+        $requestedPid = $request->query('pid') ?? $request->session()->get('participant_id');
+        $currentParticipantId = $requestedPid ? (int) $requestedPid : null;
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -69,16 +75,17 @@ class LeaderboardController extends Controller
                         'status' => $room->status,
                         'quiz_title' => $room->quiz?->title,
                     ],
+                    'total_questions' => $totalQuestions,
+                    'current_participant_id' => $currentParticipantId,
                     'leaderboard' => $leaderboard,
                 ],
             ]);
         }
 
-        $currentParticipantId = $request->session()->get('participant_id');
-
         return view('rooms.leaderboard', [
             'room' => $room,
             'leaderboard' => $leaderboard,
+            'totalQuestions' => $totalQuestions,
             'currentParticipantId' => $currentParticipantId,
         ]);
     }
