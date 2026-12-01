@@ -1,0 +1,348 @@
+:root {
+    --dl-orange: #DD6638;
+    --dl-broadway: #60CDE3;
+    --dl-greenwhich: #97DA79;
+    --dl-york: #FFE14D;
+    --dl-black: #070707;
+    --dl-ivory: #F7E9D5;
+    --dl-weapon: #D5903F;
+    --dl-vitality: #74B01C;
+    --dl-spirit: #C288F0;
+    --dl-abram: #2193AE;
+    --dl-wraith: #954E7A;
+    --dl-infernus: #FF472E;
+    --dl-mcginnis: #466A9C;
+    --dl-haze: #AE6231;
+    --dl-ladygeist: #088A5C;
+    --dl-seven: #EC963F;
+    --dl-paper: #D4B47E;
+    --dl-paper-2: #B88756;
+    --dl-paper-w: #eff0f3;
+    --qik-card-brown: #5C3104;
+    --qik-board-dark: #472202;
+    --font-jost: 'Jost', 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-valve-oracle: 'Valve Oracle', 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-valve-pulp: 'Valve Pulp', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-jost);
+    color: var(--dl-ivory);
+    background-color: var(--dl-paper);
+    overflow-x: clip;
+}
+
+/* Header sobekan kertas */
+.qik-lb-header-wrap {
+    position: relative;
+    z-index: 5;
+    background:
+        url("../assets/img/navbar-bg.png") no-repeat center bottom / max(105%, 1920px) 112px,
+        linear-gradient(var(--dl-black), var(--dl-black)) no-repeat left top / 100% max(0px, calc(100% - 80px));
+    padding: 0.95rem 1.25rem 2.75rem;
+    filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.22));
+}
+
+.qik-lb-header {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.qik-quizin-tag {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    display: inline-block;
+    background: transparent;
+    color: var(--dl-black);
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 2.7vw, 2.05rem);
+    letter-spacing: 0.01em;
+    padding: 0.45rem 1.45rem;
+    transform: rotate(-1.6deg);
+    filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.48));
+    transition: transform 0.18s ease;
+}
+
+.qik-quizin-tag::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 7px -6px -7px 5px;
+    background: #E8CA9B;
+    transform: rotate(2.4deg);
+    pointer-events: none;
+}
+
+.qik-quizin-tag::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--dl-orange);
+    pointer-events: none;
+}
+
+.qik-quizin-tag:hover {
+    transform: rotate(-0.4deg) translateY(-2px);
+}
+
+.qik-exit-btn {
+    display: inline-block;
+    background: var(--dl-orange);
+    color: var(--dl-ivory);
+    text-decoration: none;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.42rem 1.25rem;
+    border: 2px solid #E8CA9B;
+    transform: rotate(1.4deg);
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.qik-exit-btn:hover {
+    background: var(--dl-york);
+    color: var(--dl-black);
+    transform: rotate(0deg) translateY(-2px);
+}
+
+/* Stage utama */
+.qik-lb-stage {
+    position: relative;
+    min-height: calc(100vh - 96px);
+    padding: 1.75rem 1rem 3.75rem;
+    background:
+        radial-gradient(circle at 14% 18%, rgba(255, 225, 77, 0.2), transparent 40%),
+        radial-gradient(circle at 86% 22%, rgba(221, 102, 56, 0.15), transparent 42%),
+        radial-gradient(rgba(7, 7, 7, 0.08) 1px, transparent 1px),
+        linear-gradient(165deg, #DEC08E 0%, var(--dl-paper) 55%, #C9A268 100%);
+    background-size: auto, auto, 18px 18px, auto;
+}
+
+.qik-lb-board {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    background:
+        radial-gradient(circle at 50% 10%, rgba(255, 225, 77, 0.1), transparent 55%),
+        var(--qik-board-dark);
+    border: 2px solid rgba(247, 233, 213, 0.24);
+    padding: 1.75rem 1.5rem 2.25rem;
+    box-shadow: 9px 11px 0 rgba(0, 0, 0, 0.26);
+}
+
+.qik-lb-title-wrap {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.qik-lb-title {
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #fff;
+    text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.qik-lb-subtitle {
+    margin-top: 0.55rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.qik-lb-pill {
+    background: var(--dl-black);
+    color: var(--dl-ivory);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(247, 233, 213, 0.22);
+}
+
+/* Layout 3 kolom: Kiri | Podium | Kanan */
+.qik-lb-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(300px, 1.45fr) minmax(220px, 1fr);
+    gap: 1.35rem;
+    align-items: end;
+}
+
+@media (max-width: 991.98px) {
+    .qik-lb-grid {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+}
+
+.qik-side-panel {
+    background: var(--dl-paper-w);
+    color: var(--dl-black);
+    border-radius: 26px;
+    padding: 1.25rem 1.1rem;
+    box-shadow: 0 7px 0 rgba(0, 0, 0, 0.28);
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.qik-side-heading {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--qik-card-brown);
+    border-bottom: 2px solid rgba(92, 49, 4, 0.16);
+    padding-bottom: 0.4rem;
+}
+
+.qik-rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.qik-rank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: rgba(92, 49, 4, 0.08);
+    padding: 0.45rem 0.65rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.qik-rank-item.is-self {
+    background: rgba(255, 225, 77, 0.55);
+    box-shadow: inset 0 0 0 2px var(--dl-black);
+}
+
+.qik-you-tag {
+    background: var(--dl-black);
+    color: var(--dl-york);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.08rem 0.4rem;
+    border-radius: 4px;
+    margin-left: 0.25rem;
+}
+
+.qik-stat-box {
+    background: rgba(92, 49, 4, 0.08);
+    border-radius: 12px;
+    padding: 0.75rem;
+    margin-bottom: 0.65rem;
+    font-size: 0.88rem;
+}
+
+/* Podium 3 besar */
+.qik-podium-stage {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 290px;
+    padding-top: 1.5rem;
+}
+
+.qik-podium-slot {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.qik-podium-label {
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+    line-height: 1.15;
+    margin-bottom: 0.45rem;
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.45);
+    max-width: 100%;
+    word-break: break-word;
+}
+
+.qik-podium-rank {
+    color: var(--dl-york);
+    margin-right: 0.2rem;
+}
+
+.qik-podium-bar {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    padding: 0.75rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.qik-podium-bar:hover {
+    transform: translateY(-4px);
+}
+
+.qik-podium-1 .qik-podium-bar {
+    height: 195px;
+    background: var(--dl-ladygeist);
+    color: #fff;
+}
+
+.qik-podium-2 .qik-podium-bar {
+    height: 145px;
+    background: var(--dl-mcginnis);
+    color: #fff;
+}
+
+.qik-podium-3 .qik-podium-bar {
+    height: 110px;
+    background: var(--dl-seven);
+    color: #fff;
+}
+
+.qik-podium-score {
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.qik-podium-sub {
+    font-size: 0.76rem;
+    opacity: 0.92;
+    margin-top: 0.2rem;
+}
+
+.qik-empty-podium {
+    width: 100%;
+    background: rgba(247, 233, 213, 0.08);
+    border: 1px dashed rgba(247, 233, 213, 0.3);
+    border-radius: 14px;
+    padding: 2rem 1rem;
+    text-align: center;
+}
