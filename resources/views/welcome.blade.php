@@ -1,23 +1,12 @@
-<?php
-$pageTitle = 'Kuis interaktif untuk kelas dan komunitas';
-$activeNav = 'home';
-?>
-@include('partials.navbar_welcome');
+@php
+    $pageTitle = 'Kuis interaktif untuk kelas dan komunitas';
+    $activeNav = 'home';
+@endphp
 
-<!DOCTYPE html>
-<html lang="en">
+@include('partials.navbar_welcome')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <title>Document</title>
-</head>
-
-<body>
     <!-- HERO: form masuk room adalah hal pertama yang dicari pemain -->
-    <section class="qik-hero">
+    <section class="qik-hero" id="beranda">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
@@ -27,8 +16,8 @@ $activeNav = 'home';
                         Daftar dulu, kuis pertamamu siap dalam beberapa menit.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
-                        <a class="btn" {!! aria_current('login', $activeNav) !!} href="{{ url('/login') }}">Buat kuis</a>
-                        <a class="btn" {!! aria_current('login', $activeNav) !!} href="{{ url('/login') }}">Cari kuis</a>
+                        <a class="btn" href="{{ url('/login') }}">Buat kuis</a>
+                        <a class="btn" href="{{ url('/login') }}">Cari kuis</a>
                     </div>
                 </div>
 
@@ -42,24 +31,33 @@ $activeNav = 'home';
                                 <p class="qik-form-hint">Kode room dibagikan oleh host.</p>
 
                                 @if (session('error'))
-                                <p class="qik-form-error">{{ session('error') }}</p>
+                                    <p class="qik-form-error">{{ session('error') }}</p>
                                 @endif
 
                                 @if ($errors->any())
-                                <ul class="qik-form-errors">
-                                    @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
+                                    <ul class="qik-form-errors">
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
                                 @endif
 
                                 <form action="{{ route('rooms.join') }}" method="POST" novalidate>
                                     @csrf
                                     <div class="qik-field">
                                         <label for="roomCode" class="qik-field-tag">Kode room</label>
-                                        <input type="text" class="qik-input qik-code" id="roomCode" name="code"
-                                            value="{{ old('code') }}" maxlength="6" autocomplete="off"
-                                            autocapitalize="characters" placeholder="ABC123" required>
+                                        <input
+                                            type="text"
+                                            class="qik-input qik-code"
+                                            id="roomCode"
+                                            name="code"
+                                            value="{{ old('code') }}"
+                                            maxlength="6"
+                                            autocomplete="off"
+                                            autocapitalize="characters"
+                                            placeholder="ABC123"
+                                            required
+                                        >
                                     </div>
                                     <button type="submit" class="btn w-100 mt-4">Masuk room</button>
                                 </form>
@@ -71,7 +69,7 @@ $activeNav = 'home';
         </div>
     </section>
 
-    <!-- CARA MAIN: ini memang urutan langkah, jadi bernomor -->
+    <!-- CARA MAIN: langkah berurutan -->
     <section class="py-5 qik-section" id="cara-main">
         <div class="container">
             <h2 class="qik-h2 mb-2">Tiga langkah dari soal sampai papan skor</h2>
@@ -105,7 +103,7 @@ $activeNav = 'home';
         </div>
     </section>
 
-    <!-- FITUR: dibagi per peran, bukan tiga kartu identik -->
+    <!-- FITUR: dibagi per peran -->
     <section class="py-5 qik-section-alt" id="fitur">
         <div class="container">
             <div class="row g-5">
@@ -135,12 +133,39 @@ $activeNav = 'home';
     <section class="py-5 qik-cta">
         <div class="qik-daftar container text-center">
             <h2 class="qik-h2 text-white mb-3">Siap bikin kuis pertamamu?</h2>
-            <a class="btn" href="<?= url('auth/register.php') ?>">Daftar gratis</a>
+            <a class="btn" href="{{ url('/register') }}">Daftar gratis</a>
         </div>
     </section>
-</body>
 
-</html>
-
+</main>
 
 @include('partials.footer')
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('#mainNav a[href*="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            const url = new URL(link.href, window.location.origin);
+            if (url.pathname !== window.location.pathname || !url.hash) return;
+
+            const hash = url.hash;
+            if (hash === '#beranda') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                history.replaceState(null, '', hash);
+                return;
+            }
+
+            const target = document.querySelector(hash);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.replaceState(null, '', hash);
+            }
+        });
+    });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

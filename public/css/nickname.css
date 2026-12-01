@@ -24,7 +24,8 @@ body {
 
 .qk-stage {
     position: relative;
-    min-height: calc(100vh - 90px);
+    flex: 1 0 auto;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
