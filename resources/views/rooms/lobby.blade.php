@@ -29,11 +29,11 @@
             ?? $session->get('nickname')
             ?? (auth()->check() ? auth()->user()->name : 'PESERTA');
 
-        // Palet warna cerah & kontras tinggi (konsisten antar Lobby & Leaderboard serta beda tiap peserta)
+        // Palet warna cerah & kontras tinggi (konsisten antar Lobby, Leaderboard & Podium 1-3)
         $palettes = [
             ['bg' => '#DD6638', 'fg' => '#ffffff', 'rot' => '-1.1deg'],
             ['bg' => '#954E7A', 'fg' => '#ffffff', 'rot' => '1.2deg'],
-            ['bg' => '#EC963F', 'fg' => '#ffffff', 'rot' => '-0.8deg'],
+            ['bg' => '#EC963F', 'fg' => '#070707', 'rot' => '-0.8deg'],
             ['bg' => '#2193AE', 'fg' => '#ffffff', 'rot' => '1.4deg'],
             ['bg' => '#60CDE3', 'fg' => '#070707', 'rot' => '1deg'],
             ['bg' => '#74B01C', 'fg' => '#ffffff', 'rot' => '-1.3deg'],
@@ -43,28 +43,38 @@
             ['bg' => '#C288F0', 'fg' => '#070707', 'rot' => '-0.9deg'],
             ['bg' => '#466A9C', 'fg' => '#ffffff', 'rot' => '1.2deg'],
             ['bg' => '#97DA79', 'fg' => '#070707', 'rot' => '-1deg'],
+            ['bg' => '#E04F8B', 'fg' => '#ffffff', 'rot' => '1.1deg'],
+            ['bg' => '#2BB673', 'fg' => '#070707', 'rot' => '-1.2deg'],
+            ['bg' => '#F2B84B', 'fg' => '#070707', 'rot' => '0.8deg'],
+            ['bg' => '#5C5CE6', 'fg' => '#ffffff', 'rot' => '-1.3deg'],
+            ['bg' => '#FF8A5B', 'fg' => '#070707', 'rot' => '1deg'],
+            ['bg' => '#147D8C', 'fg' => '#ffffff', 'rot' => '-0.9deg'],
+            ['bg' => '#B8D948', 'fg' => '#070707', 'rot' => '1.2deg'],
+            ['bg' => '#A855F7', 'fg' => '#ffffff', 'rot' => '-1.1deg'],
         ];
 
-        $usedPaletteIndexes = [];
-        $participantThemes = [];
         $paletteCount = count($palettes);
+        $roomSeed = crc32((string) $room->code);
+        $sortedById = $participants->sortBy(fn ($p) => (int) ($p->id ?? 0))->values();
+        $themeMapById = [];
 
-        foreach ($participants->sortBy('id') as $p) {
-            $seedKey = 'participant-' . ($p->id ?? $p->nickname);
-            $startIdx = crc32($seedKey) % $paletteCount;
-            $chosenIdx = $startIdx;
-
-            for ($step = 0; $step < $paletteCount; $step++) {
-                $candidate = ($startIdx + $step) % $paletteCount;
-                if (! in_array($candidate, $usedPaletteIndexes, true)) {
-                    $chosenIdx = $candidate;
-                    $usedPaletteIndexes[] = $candidate;
-                    break;
-                }
+        foreach ($sortedById as $idx => $p) {
+            $pid = (int) ($p->id ?? 0);
+            if ($pid > 0) {
+                $paletteIdx = ($roomSeed + $idx) % $paletteCount;
+                $themeMapById[$pid] = $palettes[$paletteIdx];
             }
-
-            $participantThemes[$p->id] = $palettes[$chosenIdx];
         }
+
+        $getTheme = function ($participant) use ($themeMapById, $palettes, $paletteCount) {
+            $pid = (int) (is_array($participant) ? ($participant['id'] ?? 0) : ($participant->id ?? 0));
+            if ($pid > 0 && isset($themeMapById[$pid])) {
+                return $themeMapById[$pid];
+            }
+            $nick = (string) (is_array($participant) ? ($participant['nickname'] ?? '') : ($participant->nickname ?? ''));
+            $fallbackIdx = crc32($nick !== '' ? $nick : (string) $pid) % $paletteCount;
+            return $palettes[$fallbackIdx];
+        };
     @endphp
 
     <div class="qik-lobby-header-wrap">
@@ -77,7 +87,7 @@
     <main class="qik-lobby-stage">
         <div class="qik-lobby-board">
             @if (session('success'))
-                <div class="alert alert-success py-2 px-3 mb-3" role="alert">
+                <div id="lobbySuccessAlert" class="alert alert-success py-2 px-3 mb-3 qik-auto-dismiss" role="alert">
                     {{ session('success') }}
                 </div>
             @endif
@@ -146,16 +156,18 @@
                 <span id="participantCountBadge" class="qik-count-pill">{{ $participants->count() }} Peserta</span>
             </div>
 
-            @if ($participants->isEmpty())
-                <div class="text-center py-4" style="color: var(--dl-ivory); font-weight: 600;">
+            @if ($room->status === 'waiting')
+                <div id="emptyWaitingText"
+                     class="text-center py-4 {{ $participants->isEmpty() ? '' : 'd-none' }}"
+                     style="color: var(--dl-ivory); font-weight: 600;">
                     Belum ada peserta yang bergabung.
                 </div>
-            @elseif ($room->status === 'waiting')
-                <div class="qik-player-grid">
+
+                <div id="waitingParticipantGrid" class="qik-player-grid">
                     @foreach ($participants as $participant)
                         @php
                             $isSelf = $currentParticipantId && (int) $participant->id === (int) $currentParticipantId;
-                            $theme = $participantThemes[$participant->id] ?? $palettes[0];
+                            $theme = $getTheme($participant);
                         @endphp
                         <div class="qik-player-chip {{ $isSelf ? 'is-self' : '' }}"
                              data-participant-id="{{ $participant->id }}"
@@ -167,12 +179,16 @@
                         </div>
                     @endforeach
                 </div>
+            @elseif ($participants->isEmpty())
+                <div class="text-center py-4" style="color: var(--dl-ivory); font-weight: 600;">
+                    Belum ada peserta yang bergabung.
+                </div>
             @else
                 <div id="liveParticipantGrid" class="qik-player-grid">
                     @foreach ($participants as $index => $participant)
                         @php
                             $isSelf = $currentParticipantId && (int) $participant->id === (int) $currentParticipantId;
-                            $theme = $participantThemes[$participant->id] ?? $palettes[0];
+                            $theme = $getTheme($participant);
                         @endphp
                         <div class="qik-player-chip {{ $isSelf ? 'is-self' : '' }}"
                              data-participant-id="{{ $participant->id }}"
@@ -208,11 +224,156 @@
                             @endif
                         </div>
 
-                        <a href="{{ route('quizzes.show', $room->quiz_id) }}" class="text-decoration-none fw-bold" style="color: var(--dl-york);">
+                        <a href="{{ route('quizzes.show', $room->quiz_id) }}"
+                           class="text-decoration-none fw-bold ms-auto text-end"
+                           style="color: var(--dl-york);">
                             ← Kembali ke detail kuis
                         </a>
 
-                        @if ($room->status === 'active')
+                        @if ($room->status === 'waiting')
+                            <div id="hostWaitingConfig"
+                                data-lobby-url="{{ route('rooms.lobby', $room->code) }}"
+                                data-room-code="{{ $room->code }}"
+                                data-current-participant-id="{{ $currentParticipantId ?? '' }}"
+                                data-palettes='@json($palettes)'>
+                            </div>
+
+                            <script>
+                                (() => {
+                                    const cfg = document.getElementById('hostWaitingConfig')?.dataset;
+                                    const grid = document.getElementById('waitingParticipantGrid');
+                                    const emptyText = document.getElementById('emptyWaitingText');
+                                    const countBadge = document.getElementById('participantCountBadge');
+                                    const statusText = document.getElementById('roomStatusText');
+                                    if (!cfg || !grid) return;
+
+                                    let palettes = [];
+                                    try {
+                                        palettes = JSON.parse(cfg.palettes || '[]');
+                                    } catch (err) {
+                                        palettes = [];
+                                    }
+                                    if (!Array.isArray(palettes) || palettes.length === 0) {
+                                        palettes = [{ bg: '#DD6638', fg: '#ffffff', rot: '-1.1deg' }];
+                                    }
+
+                                    const roomSeed = (() => {
+                                        const str = String(cfg.roomCode || '');
+                                        let crc = 0xFFFFFFFF;
+                                        for (let i = 0; i < str.length; i++) {
+                                            crc ^= str.charCodeAt(i);
+                                            for (let j = 0; j < 8; j++) {
+                                                const mask = -(crc & 1);
+                                                crc = (crc >>> 1) ^ (0xEDB88320 & mask);
+                                            }
+                                        }
+                                        return (crc ^ 0xFFFFFFFF) >>> 0;
+                                    })();
+
+                                    const buildThemeMap = (list) => {
+                                        const sorted = [...list].sort(
+                                            (a, b) => Number(a.id || 0) - Number(b.id || 0)
+                                        );
+                                        const map = new Map();
+                                        sorted.forEach((p, idx) => {
+                                            const pid = Number(p.id || 0);
+                                            if (pid > 0) {
+                                                map.set(pid, palettes[(roomSeed + idx) % palettes.length]);
+                                            }
+                                        });
+                                        return map;
+                                    };
+
+                                    const renderChip = (p, selfId, themeMap) => {
+                                        const chip = document.createElement('div');
+                                        const pid = Number(p.id || 0);
+                                        const isSelf = selfId > 0 && pid === selfId;
+                                        const theme = themeMap.get(pid) || palettes[0];
+
+                                        chip.className = `qik-player-chip${isSelf ? ' is-self' : ''}`;
+                                        chip.dataset.participantId = String(p.id);
+                                        chip.style.setProperty('--chip-bg', theme.bg);
+                                        chip.style.setProperty('--chip-fg', theme.fg);
+                                        chip.style.setProperty('--chip-rot', theme.rot);
+
+                                        const nameSpan = document.createElement('span');
+                                        nameSpan.className = 'text-truncate';
+                                        nameSpan.textContent = p.nickname ?? 'Peserta';
+                                        chip.appendChild(nameSpan);
+
+                                        if (isSelf) {
+                                            const badge = document.createElement('span');
+                                            badge.className = 'qik-self-badge';
+                                            badge.textContent = 'Kamu';
+                                            chip.appendChild(badge);
+                                        }
+
+                                        return chip;
+                                    };
+
+                                    const pollWaitingParticipants = setInterval(async () => {
+                                        try {
+                                            const res = await fetch(cfg.lobbyUrl, {
+                                                headers: {
+                                                    'Accept': 'application/json',
+                                                    'X-Requested-With': 'XMLHttpRequest',
+                                                },
+                                            });
+                                            if (!res.ok) return;
+
+                                            const payload = await res.json();
+                                            const roomData = payload?.data?.room ?? payload?.room;
+                                            const list = payload?.data?.participants ?? payload?.participants;
+
+                                            if (roomData?.status && statusText) {
+                                                statusText.textContent = String(roomData.status).toUpperCase();
+                                            }
+
+                                            if (roomData?.status && roomData.status !== 'waiting') {
+                                                clearInterval(pollWaitingParticipants);
+                                                window.location.reload();
+                                                return;
+                                            }
+
+                                            if (!Array.isArray(list)) return;
+
+                                            if (countBadge) {
+                                                countBadge.textContent = `${list.length} Peserta`;
+                                            }
+
+                                            if (emptyText) {
+                                                emptyText.classList.toggle('d-none', list.length > 0);
+                                            }
+
+                                            const selfId = Number(cfg.currentParticipantId || 0);
+                                            const themeMap = buildThemeMap(list);
+
+                                            const existingIds = new Set(
+                                                Array.from(grid.querySelectorAll('[data-participant-id]'))
+                                                    .map((el) => String(el.dataset.participantId))
+                                            );
+
+                                            list.forEach((p) => {
+                                                const pid = String(p.id);
+                                                if (!existingIds.has(pid)) {
+                                                    grid.appendChild(renderChip(p, selfId, themeMap));
+                                                    existingIds.add(pid);
+                                                }
+                                            });
+
+                                            const activeIds = new Set(list.map((p) => String(p.id)));
+                                            grid.querySelectorAll('[data-participant-id]').forEach((el) => {
+                                                if (!activeIds.has(String(el.dataset.participantId))) {
+                                                    el.remove();
+                                                }
+                                            });
+                                        } catch (err) {
+                                            // Abaikan error jaringan sementara agar polling terus berjalan
+                                        }
+                                    }, 2000);
+                                })();
+                            </script>
+                        @elseif ($room->status === 'active')
                             <div id="hostLiveConfig"
                                 data-lobby-url="{{ route('rooms.lobby', $room->code) }}"
                                 data-leaderboard-url="{{ route('rooms.leaderboard', $room->code) }}">
@@ -295,41 +456,207 @@
 
                             <div id="lobbyConfig"
                                 data-lobby-url="{{ route('rooms.lobby', $room->code) }}"
+                                data-room-code="{{ $room->code }}"
                                 data-play-url="{{ route('rooms.questions', $room->code) }}"
-                                data-leaderboard-url="{{ route('rooms.leaderboard', $room->code) }}">
+                                data-leaderboard-url="{{ route('rooms.leaderboard', $room->code) }}"
+                                data-current-participant-id="{{ $currentParticipantId ?? '' }}"
+                                data-display-name="{{ $displayName }}"
+                                data-palettes='@json($palettes)'>
                             </div>
 
                             <script>
-                                const lobbyConfig = document.getElementById('lobbyConfig').dataset;
-                                const lobbyUrl = lobbyConfig.lobbyUrl;
-                                const playUrl = lobbyConfig.playUrl;
-                                const leaderboardUrl = lobbyConfig.leaderboardUrl;
+                                (() => {
+                                    const lobbyConfig = document.getElementById('lobbyConfig')?.dataset;
+                                    if (!lobbyConfig) return;
 
-                                const pollStatus = setInterval(async () => {
+                                    const lobbyUrl = lobbyConfig.lobbyUrl;
+                                    const playUrl = lobbyConfig.playUrl;
+                                    const leaderboardUrl = lobbyConfig.leaderboardUrl;
+                                    const storageKey = `qik_room_${lobbyConfig.roomCode || ''}`;
+
+                                    let tabIdentity = {
+                                        participantId: Number(lobbyConfig.currentParticipantId || 0) || null,
+                                        nickname: lobbyConfig.displayName || 'PESERTA',
+                                    };
+
                                     try {
-                                        const response = await fetch(lobbyUrl, {
-                                            headers: {
-                                                'Accept': 'application/json',
-                                                'X-Requested-With': 'XMLHttpRequest',
-                                            },
-                                        });
-
-                                        if (!response.ok) return;
-
-                                        const payload = await response.json();
-                                        const currentStatus = payload?.data?.room?.status;
-
-                                        if (currentStatus === 'active') {
-                                            clearInterval(pollStatus);
-                                            window.location.href = playUrl;
-                                        } else if (currentStatus === 'finished') {
-                                            clearInterval(pollStatus);
-                                            window.location.href = leaderboardUrl;
+                                        const rawSaved = sessionStorage.getItem(storageKey);
+                                        if (rawSaved) {
+                                            const parsed = JSON.parse(rawSaved);
+                                            if (parsed && parsed.nickname) {
+                                                tabIdentity = {
+                                                    participantId: Number(parsed.participantId || 0) || null,
+                                                    nickname: String(parsed.nickname),
+                                                };
+                                            }
+                                        } else if (tabIdentity.nickname && tabIdentity.nickname !== 'PESERTA') {
+                                            sessionStorage.setItem(storageKey, JSON.stringify(tabIdentity));
                                         }
-                                    } catch (err) {
-                                        // Abaikan error jaringan sementara agar polling terus berjalan
+                                    } catch (e) {}
+
+                                    const selfId = Number(tabIdentity.participantId || 0);
+                                    const greetNameEl = document.querySelector('.qik-greet-name');
+                                    if (greetNameEl && tabIdentity.nickname && tabIdentity.nickname !== 'PESERTA') {
+                                        greetNameEl.textContent = tabIdentity.nickname;
                                     }
-                                }, 2500);
+
+                                    const grid = document.getElementById('waitingParticipantGrid');
+                                    const emptyText = document.getElementById('emptyWaitingText');
+                                    const countBadge = document.getElementById('participantCountBadge');
+                                    const statusText = document.getElementById('roomStatusText');
+
+                                    let palettes = [];
+                                    try {
+                                        palettes = JSON.parse(lobbyConfig.palettes || '[]');
+                                    } catch (err) {
+                                        palettes = [];
+                                    }
+                                    if (!Array.isArray(palettes) || palettes.length === 0) {
+                                        palettes = [{ bg: '#DD6638', fg: '#ffffff', rot: '-1.1deg' }];
+                                    }
+
+                                    const roomSeed = (() => {
+                                        const str = String(lobbyConfig.roomCode || '');
+                                        let crc = 0xFFFFFFFF;
+                                        for (let i = 0; i < str.length; i++) {
+                                            crc ^= str.charCodeAt(i);
+                                            for (let j = 0; j < 8; j++) {
+                                                const mask = -(crc & 1);
+                                                crc = (crc >>> 1) ^ (0xEDB88320 & mask);
+                                            }
+                                        }
+                                        return (crc ^ 0xFFFFFFFF) >>> 0;
+                                    })();
+
+                                    const buildThemeMap = (list) => {
+                                        const sorted = [...list].sort(
+                                            (a, b) => Number(a.id || 0) - Number(b.id || 0)
+                                        );
+                                        const map = new Map();
+                                        sorted.forEach((p, idx) => {
+                                            const pid = Number(p.id || 0);
+                                            if (pid > 0) {
+                                                map.set(pid, palettes[(roomSeed + idx) % palettes.length]);
+                                            }
+                                        });
+                                        return map;
+                                    };
+
+                                    const syncSelfMarker = () => {
+                                        if (!grid || selfId <= 0) return;
+                                        grid.querySelectorAll('[data-participant-id]').forEach((el) => {
+                                            const isThisTab = Number(el.dataset.participantId) === selfId;
+                                            el.classList.toggle('is-self', isThisTab);
+                                            let badge = el.querySelector('.qik-self-badge');
+                                            if (isThisTab && !badge) {
+                                                badge = document.createElement('span');
+                                                badge.className = 'qik-self-badge';
+                                                badge.textContent = 'Kamu';
+                                                el.appendChild(badge);
+                                            } else if (!isThisTab && badge) {
+                                                badge.remove();
+                                            }
+                                        });
+                                    };
+
+                                    syncSelfMarker();
+
+                                    const renderChip = (p, themeMap) => {
+                                        const chip = document.createElement('div');
+                                        const pid = Number(p.id || 0);
+                                        const isSelf = selfId > 0 && pid === selfId;
+                                        const theme = themeMap.get(pid) || palettes[0];
+
+                                        chip.className = `qik-player-chip${isSelf ? ' is-self' : ''}`;
+                                        chip.dataset.participantId = String(p.id);
+                                        chip.style.setProperty('--chip-bg', theme.bg);
+                                        chip.style.setProperty('--chip-fg', theme.fg);
+                                        chip.style.setProperty('--chip-rot', theme.rot);
+
+                                        const nameSpan = document.createElement('span');
+                                        nameSpan.className = 'text-truncate';
+                                        nameSpan.textContent = p.nickname ?? 'Peserta';
+                                        chip.appendChild(nameSpan);
+
+                                        if (isSelf) {
+                                            const badge = document.createElement('span');
+                                            badge.className = 'qik-self-badge';
+                                            badge.textContent = 'Kamu';
+                                            chip.appendChild(badge);
+                                        }
+
+                                        return chip;
+                                    };
+
+                                    const pollStatus = setInterval(async () => {
+                                        try {
+                                            const response = await fetch(lobbyUrl, {
+                                                headers: {
+                                                    'Accept': 'application/json',
+                                                    'X-Requested-With': 'XMLHttpRequest',
+                                                },
+                                            });
+
+                                            if (!response.ok) return;
+
+                                            const payload = await response.json();
+                                            const roomData = payload?.data?.room ?? payload?.room;
+                                            const currentStatus = roomData?.status;
+                                            const list = payload?.data?.participants ?? payload?.participants;
+
+                                            if (currentStatus && statusText) {
+                                                statusText.textContent = String(currentStatus).toUpperCase();
+                                            }
+
+                                            if (currentStatus === 'active') {
+                                                clearInterval(pollStatus);
+                                                window.location.href = playUrl;
+                                                return;
+                                            }
+
+                                            if (currentStatus === 'finished') {
+                                                clearInterval(pollStatus);
+                                                window.location.href = leaderboardUrl;
+                                                return;
+                                            }
+
+                                            if (Array.isArray(list) && grid) {
+                                                if (countBadge) {
+                                                    countBadge.textContent = `${list.length} Peserta`;
+                                                }
+
+                                                if (emptyText) {
+                                                    emptyText.classList.toggle('d-none', list.length > 0);
+                                                }
+
+                                                const themeMap = buildThemeMap(list);
+                                                const existingIds = new Set(
+                                                    Array.from(grid.querySelectorAll('[data-participant-id]'))
+                                                        .map((el) => String(el.dataset.participantId))
+                                                );
+
+                                                list.forEach((p) => {
+                                                    const pid = String(p.id);
+                                                    if (!existingIds.has(pid)) {
+                                                        grid.appendChild(renderChip(p, themeMap));
+                                                        existingIds.add(pid);
+                                                    }
+                                                });
+
+                                                const activeIds = new Set(list.map((p) => String(p.id)));
+                                                grid.querySelectorAll('[data-participant-id]').forEach((el) => {
+                                                    if (!activeIds.has(String(el.dataset.participantId))) {
+                                                        el.remove();
+                                                    }
+                                                });
+
+                                                syncSelfMarker();
+                                            }
+                                        } catch (err) {
+                                            // Abaikan error jaringan sementara agar polling terus berjalan
+                                        }
+                                    }, 2500);
+                                })();
                             </script>
                         @elseif ($room->status === 'active')
                             <div class="small fw-semibold" style="color: var(--dl-york);">
@@ -349,9 +676,12 @@
                             </script>
                         @endif
 
-                        <a href="{{ url('/') }}" class="text-decoration-none fw-bold" style="color: var(--dl-york);">
-                            ← Kembali ke beranda
-                        </a>
+                        <form method="POST" action="{{ route('rooms.leave', $room->code) }}" class="m-0 ms-auto" onsubmit="return confirm('Yakin ingin keluar dari room?')">
+                            @csrf
+                            <button type="submit" class="btn" style="--btn-bg: var(--dl-infernus); --btn-fg: #fff;">
+                                Keluar
+                            </button>
+                        </form>
                     @endif
                 </div>
             </div>
@@ -360,6 +690,19 @@
 
     <script>
         (() => {
+            const alertEl = document.getElementById('lobbySuccessAlert');
+            if (alertEl) {
+                const dismissDelayMs = 3500;
+                window.setTimeout(() => {
+                    alertEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    alertEl.style.opacity = '0';
+                    alertEl.style.transform = 'translateY(-6px)';
+                    window.setTimeout(() => {
+                        alertEl.remove();
+                    }, 400);
+                }, dismissDelayMs);
+            }
+
             const copyBtn = document.getElementById('copyCodeBtn');
             const codeEl = document.getElementById('roomCodeText');
             if (!copyBtn || !codeEl) return;

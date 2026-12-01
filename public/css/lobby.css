@@ -395,3 +395,12 @@ body {
     0%, 100% { transform: scale(0.85); opacity: 0.55; }
     50% { transform: scale(1.2); opacity: 1; }
 }
+
+.qik-auto-dismiss {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.qik-auto-dismiss.is-hiding {
+    opacity: 0;
+    transform: translateY(-6px);
+}

@@ -203,19 +203,53 @@ body {
 }
 
 .qik-progress-track {
-    height: 11px;
-    background: rgba(7, 7, 7, 0.2);
+    width: 100%;
+    height: 14px;
+    background: var(--dl-black);
+    border: 2px solid rgba(247, 233, 213, 0.35);
     border-radius: 999px;
     overflow: hidden;
-    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.18);
+    padding: 2px;
 }
 
 .qik-progress-fill {
     height: 100%;
-    width: var(--qik-progress, 0%);
-    background: linear-gradient(90deg, var(--dl-orange), var(--dl-york));
+    min-width: 0;
     border-radius: 999px;
-    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    background: linear-gradient(90deg, var(--dl-york) 0%, var(--dl-vitality) 100%);
+    transition: width 0.35s ease;
+}
+
+.qik-point-toast {
+    margin-bottom: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1rem;
+    text-align: center;
+    letter-spacing: 0.02em;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.qik-point-toast.is-correct {
+    background: var(--dl-vitality);
+    color: #ffffff;
+    border: 2px solid var(--dl-ivory);
+}
+
+.qik-point-toast.is-wrong {
+    background: var(--dl-infernus);
+    color: #ffffff;
+    border: 2px solid var(--dl-ivory);
+}
+
+.qik-point-toast.is-hiding {
+    opacity: 0;
+    transform: translateY(-6px);
 }
 
 /* Panel pertanyaan utama */

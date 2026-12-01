@@ -54,6 +54,46 @@ body {
     gap: 1rem;
 }
 
+.qik-welcome-tag {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    display: inline-block;
+    background: transparent;
+    color: var(--dl-black);
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+    letter-spacing: 0.02em;
+    padding: 0.4rem 1.2rem;
+    transform: rotate(-1.4deg);
+    filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.45));
+    transition: transform 0.18s ease;
+}
+
+.qik-welcome-tag::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 6px -5px -6px 4px;
+    background: #F7E9D5;
+    transform: rotate(2deg);
+    pointer-events: none;
+}
+
+.qik-welcome-tag::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--dl-weapon);
+    pointer-events: none;
+}
+
+.qik-welcome-tag:hover {
+    transform: rotate(-0.3deg) translateY(-2px);
+}
+
 .qik-quizin-tag {
     position: relative;
     z-index: 2;
@@ -180,7 +220,7 @@ body {
     display: grid;
     grid-template-columns: minmax(220px, 1fr) minmax(300px, 1.45fr) minmax(220px, 1fr);
     gap: 1.35rem;
-    align-items: end;
+    align-items: start;
 }
 
 @media (max-width: 991.98px) {
@@ -196,10 +236,18 @@ body {
     border-radius: 26px;
     padding: 1.25rem 1.1rem;
     box-shadow: 0 7px 0 rgba(0, 0, 0, 0.28);
-    align-self: stretch;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    overflow: hidden;
+}
+
+.qik-side-panel > div:first-child {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 0 0 auto;
 }
 
 .qik-side-heading {
@@ -216,10 +264,34 @@ body {
 .qik-rank-list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0.2rem 0 0;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    max-height: 195px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(92, 49, 4, 0.45) transparent;
+}
+
+/* Khusus panel kiri (Semua Peringkat) tetap bisa scroll dengan nyaman */
+.qik-side-panel:has(#allRankList) > div:first-child {
+    flex: 1 1 auto;
+}
+
+.qik-rank-item .qik-podium-rank {
+    color: var(--qik-card-brown);
+    font-weight: 800;
+    margin-right: 0.3rem;
+}
+
+.qik-lb-action-wrap {
+    margin-top: 0.2rem;
+}
+
+.qik-lb-action-wrap .qik-exit-btn {
+    display: inline-block;
+    margin-top: 0;
 }
 
 .qik-rank-item {
@@ -274,6 +346,7 @@ body {
     flex-direction: column;
     align-items: center;
     text-align: center;
+    transform: rotate(var(--podium-rot, 0deg));
 }
 
 .qik-podium-label {
@@ -282,6 +355,7 @@ body {
     font-size: clamp(0.95rem, 1.5vw, 1.2rem);
     line-height: 1.15;
     margin-bottom: 0.45rem;
+    color: var(--dl-ivory);
     text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.45);
     max-width: 100%;
     word-break: break-word;
@@ -300,6 +374,8 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
+    background: var(--podium-bg, var(--dl-orange));
+    color: var(--podium-fg, #ffffff);
     box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
     transition: transform 0.2s ease;
 }
@@ -310,20 +386,14 @@ body {
 
 .qik-podium-1 .qik-podium-bar {
     height: 195px;
-    background: var(--dl-ladygeist);
-    color: #fff;
 }
 
 .qik-podium-2 .qik-podium-bar {
     height: 145px;
-    background: var(--dl-mcginnis);
-    color: #fff;
 }
 
 .qik-podium-3 .qik-podium-bar {
     height: 110px;
-    background: var(--dl-seven);
-    color: #fff;
 }
 
 .qik-podium-score {
