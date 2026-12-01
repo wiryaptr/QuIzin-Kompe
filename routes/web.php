@@ -59,3 +59,7 @@ Route::prefix('rooms')->name('rooms.')->group(function () {
 });
 
 Route::get('/history/{userId?}', [LeaderboardController::class, 'userHistory'])->name('history.index');
+
+Route::get('/rooms/join-code', function () {
+    return view('rooms.join-code'); // sesuaikan dengan nama file blade kamu
+})->name('rooms.join-code');

@@ -84,7 +84,7 @@
                 <li class="nav-item">
                     <span class="qik-paper-link qik-paper-link--vitality">
                         <span class="qik-link-shape"></span>
-                        <a class="qik-link-text"{!! aria_current('input-roomcode', $activeNav) !!} href="{{ url('/rooms/input_roomcode') }}">>Join Room</a>
+                        <a class="qik-link-text"{!! aria_current('input-roomcode', $activeNav) !!} href="{{ url('/rooms/join-code') }}">Join Room</a>
                     </span>
                 </li>
             </ul>
