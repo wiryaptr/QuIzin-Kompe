@@ -295,9 +295,57 @@ body {
     gap: 1.15rem 1.25rem;
 }
 
+.qik-status-strip {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
 @media (max-width: 767.98px) {
+
+    .qik-play-header-wrap {
+        padding: 0.85rem 1rem 2.25rem;
+    }
+
     .qik-options-grid {
         grid-template-columns: 1fr;
+    }
+
+    .qik-play-header {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .qik-quizin-tag {
+        font-size: 1.35rem;
+        padding: 0.4rem 1.15rem;
+    }
+
+    .qik-status-strip {
+        justify-content: stretch;
+        margin-bottom: 1rem;
+    }
+
+    .qik-play-stage {
+        padding-top: 0.9rem;
+    }
+
+    .qik-header-meta {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.45rem;
+    }
+
+    .qik-pill {
+        font-size: 0.78rem;
+        padding: 0.28rem 0.65rem;
+        box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .qik-pill-score {
+        transform: rotate(0.8deg);
     }
 }
 

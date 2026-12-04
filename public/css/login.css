@@ -1,0 +1,190 @@
+/* login.css — gaya khusus halaman Masuk (/login) */
+@keyframes qikLoginEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.qik-auth--login {
+    --torn-h: 26px;
+    --torn-edge: polygon(0% 100%,
+            0.0% 15.6px, 0.8% 15.5px, 1.6% 16.0px, 2.4% 17.0px, 3.2% 16.5px, 4.0% 16.0px,
+            4.8% 12.2px, 5.6% 12.2px, 6.4% 13.6px, 7.2% 13.9px, 8.0% 15.7px, 8.8% 14.1px,
+            9.6% 14.6px, 10.4% 13.2px, 11.2% 13.7px, 12.0% 14.4px, 12.8% 13.8px, 13.6% 14.5px,
+            14.4% 13.7px, 15.2% 13.4px, 16.0% 11.1px, 16.8% 5.6px, 17.6% 8.3px, 18.4% 8.5px,
+            19.2% 9.4px, 20.0% 7.1px, 20.8% 5.6px, 21.6% 7.6px, 22.4% 6.9px, 23.2% 8.8px,
+            24.0% 12.4px, 24.8% 12.9px, 25.6% 11.3px, 26.4% 12.8px, 27.2% 12.1px, 28.0% 13.7px,
+            28.8% 13.6px, 29.6% 15.9px, 30.4% 14.5px, 31.2% 13.9px, 32.0% 15.7px, 32.8% 13.1px,
+            33.6% 12.5px, 34.4% 13.0px, 35.2% 13.3px, 36.0% 12.8px, 36.8% 13.0px, 37.6% 14.2px,
+            38.4% 14.0px, 39.2% 17.4px, 40.0% 17.5px, 40.8% 17.2px, 41.6% 17.3px, 42.4% 15.2px,
+            43.2% 14.2px, 44.0% 14.7px, 44.8% 15.2px, 45.6% 12.5px, 46.4% 13.0px, 47.2% 8.5px,
+            48.0% 9.1px, 48.8% 9.4px, 49.6% 8.1px, 50.4% 10.8px, 51.2% 9.7px, 52.0% 12.7px,
+            52.8% 12.1px, 53.6% 9.8px, 54.4% 10.0px, 55.2% 17.4px, 56.0% 14.4px, 56.8% 9.5px,
+            57.6% 10.0px, 58.4% 13.4px, 59.2% 11.0px, 60.0% 10.4px, 60.8% 11.4px, 61.6% 11.9px,
+            62.4% 9.3px, 63.2% 10.3px, 64.0% 10.9px, 64.8% 12.6px, 65.6% 12.5px, 66.4% 16.5px,
+            67.2% 14.7px, 68.0% 15.2px, 68.8% 15.9px, 69.6% 13.9px, 70.4% 15.0px, 71.2% 19.5px,
+            72.0% 18.1px, 72.8% 19.0px, 73.6% 15.9px, 74.4% 12.4px, 75.2% 11.9px, 76.0% 12.4px,
+            76.8% 13.8px, 77.6% 13.7px, 78.4% 10.3px, 79.2% 9.1px, 80.0% 11.7px, 80.8% 11.7px,
+            81.6% 12.7px, 82.4% 12.7px, 83.2% 16.4px, 84.0% 14.5px, 84.8% 10.7px, 85.6% 10.7px,
+            86.4% 10.2px, 87.2% 12.5px, 88.0% 9.3px, 88.8% 8.8px, 89.6% 8.3px, 90.4% 6.0px,
+            91.2% 8.4px, 92.0% 10.3px, 92.8% 10.4px, 93.6% 11.1px, 94.4% 9.2px, 95.2% 10.5px,
+            96.0% 11.3px, 96.8% 15.2px, 97.6% 15.5px, 98.4% 16.6px, 99.2% 17.4px, 100.0% 16.2px,
+            100% 100%);
+    position: relative;
+    z-index: 1;
+    background: #6b6b6b;
+    padding: clamp(3.5rem, 6.5vw, 5rem) 0 clamp(5rem, 8vw, 6.5rem);
+    overflow-x: visible;
+}
+
+.qik-auth--login::after {
+content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(1px - var(--torn-h));
+    height: var(--torn-h);
+    background: #6b6b6b;
+    clip-path: var(--torn-edge);
+    transform: scaleY(-1);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.qik-auth--login .qik-auth-stack {
+    position: relative;
+    max-width: 30rem;
+    margin: 0 auto;
+    animation: qikLoginEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qik-auth--login .qik-stack--backdrop {
+    position: absolute;
+    z-index: 0;
+    inset: 1.25rem -1.25rem 1.25rem;
+    padding: 0;
+    pointer-events: none;
+}
+
+.qik-auth--login .qik-stack--backdrop .qik-stack-sheet--back {
+    transform: translate(-12px, -10px) scale(0.97) rotate(-1.4deg);
+}
+
+.qik-auth--login .qik-stack--backdrop .qik-stack-sheet--front {
+    transform: translate(12px, 8px) scale(0.96) rotate(2.2deg);
+}
+
+.qik-auth--login .qik-stack--backdrop .qik-stack-card {
+    padding: 0;
+    transform: rotate(-0.8deg);
+}
+
+.qik-auth--login .qik-glass {
+    z-index: 1;
+    padding: 2.25rem 2.25rem 2.75rem;
+    background: rgba(14, 14, 14, 0.88);
+    border: 2px solid rgba(247, 233, 213, 0.25);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.qik-auth--login .qik-field {
+    margin-top: 1.65rem;
+}
+
+.qik-auth--login .qik-field-tag--email {
+    --tag-bg: var(--dl-ladygeist);
+    --tag-rot: -3.6deg;
+}
+
+.qik-auth--login .qik-field-tag--password {
+    --tag-bg: var(--dl-paradox);
+    --tag-rot: -2.5deg;
+}
+
+.qik-auth--login .qik-remember input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--dl-orange);
+    cursor: pointer;
+}
+
+.qik-auth--login .btn {
+    display: block;
+    width: calc(100% - 1rem);
+    margin: 2rem auto 0;
+    text-align: center;
+}
+
+.qik-auth--login .qik-glass a {
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    transition: color 0.15s ease;
+}
+
+.qik-auth--login .qik-glass a:hover {
+    color: var(--dl-york);
+}
+
+@media (max-width: 575.98px) {
+    .qik-auth--login {
+        padding-top: 2.75rem;
+        padding-bottom: 4.25rem;
+    }
+
+    .qik-auth--login .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .qik-auth--login .qik-auth-stack {
+        width: calc(100% - 1rem);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .qik-auth--login .qik-stack--backdrop {
+        inset: 0.85rem -0.55rem 0.85rem;
+    }
+
+    .qik-auth--login .qik-stack--backdrop .qik-stack-sheet--back {
+        transform: translate(-6px, -6px) scale(0.98) rotate(-1deg);
+    }
+
+    .qik-auth--login .qik-stack--backdrop .qik-stack-sheet--front {
+        transform: translate(6px, 5px) scale(0.98) rotate(1.4deg);
+    }
+
+    .qik-auth--login .qik-glass {
+        padding: 1.75rem 1.35rem 2.2rem;
+    }
+
+    .qik-auth--login .qik-field-tag {
+        left: -0.45rem;
+        top: -0.65rem;
+        font-size: 0.85rem;
+    }
+
+    .qik-auth--login .qik-input {
+        height: 3.85rem;
+        font-size: 1.05rem;
+    }
+
+    .qik-auth--login .btn {
+        --bs-btn-font-size: 1.3rem;
+        width: calc(100% - 0.75rem);
+        margin-top: 1.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qik-auth--login .qik-auth-stack {
+        animation: none !important;
+    }
+}

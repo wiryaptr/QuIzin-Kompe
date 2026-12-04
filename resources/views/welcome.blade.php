@@ -5,23 +5,23 @@
 
 @include('partials.navbar_welcome')
 
-    <!-- HERO: form masuk room adalah hal pertama yang dicari pemain -->
+    <!-- HERO: judul & CTA di atas, form masuk room di bawah (mobile) / kanan (desktop) -->
     <section class="qik-hero" id="beranda">
         <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-6">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6 qik-anim-hero-copy">
                     <h1 class="display-4 qik-display">Punya kode room? Langsung main.</h1>
                     <p class="lead mt-3 mb-4 qik-lead">
                         Tidak perlu akun untuk ikut bermain. Mau bikin kuis sendiri dan jadi host?
                         Daftar dulu, kuis pertamamu siap dalam beberapa menit.
                     </p>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="d-flex flex-wrap gap-3 qik-hero-cta">
                         <a class="btn" href="{{ url('/login') }}">Buat kuis</a>
                         <a class="btn" href="{{ url('/login') }}">Cari kuis</a>
                     </div>
                 </div>
 
-                <div class="col-lg-6">
+                <div class="col-lg-6 qik-anim-hero-stack">
                     <div class="qik-stack">
                         <span class="qik-stack-sheet qik-stack-sheet--back" aria-hidden="true"></span>
                         <span class="qik-stack-sheet qik-stack-sheet--front" aria-hidden="true"></span>
@@ -73,26 +73,26 @@
     <section class="py-5 qik-section" id="cara-main">
         <div class="container">
             <h2 class="qik-h2 mb-2">Tiga langkah dari soal sampai papan skor</h2>
-            <p class="text-body-secondary mb-5 qik-measure">
+            <p class="text-body-secondary mb-4 mb-md-5 qik-measure">
                 Host menyiapkan kuis, pemain bergabung lewat kode, lalu skor langsung terhitung.
             </p>
 
             <ol class="qik-steps list-unstyled mb-0">
-                <li>
+                <li class="qik-reveal">
                     <span class="qik-step-no">1</span>
                     <div>
                         <h3 class="h5">Buat kuis</h3>
                         <p class="mb-0">Tulis soal pilihan ganda dengan empat opsi dan atur batas waktu tiap soal.</p>
                     </div>
                 </li>
-                <li>
+                <li class="qik-reveal">
                     <span class="qik-step-no">2</span>
                     <div>
                         <h3 class="h5">Buka room</h3>
                         <p class="mb-0">Pilih kuis, buka room, lalu bagikan kode yang muncul ke pemain.</p>
                     </div>
                 </li>
-                <li>
+                <li class="qik-reveal">
                     <span class="qik-step-no">3</span>
                     <div>
                         <h3 class="h5">Mainkan dan lihat leaderboard</h3>
@@ -106,8 +106,8 @@
     <!-- FITUR: dibagi per peran -->
     <section class="py-5 qik-section-alt" id="fitur">
         <div class="container">
-            <div class="row g-5">
-                <div class="col-md-6">
+            <div class="row g-4 g-md-5">
+                <div class="col-md-6 qik-reveal">
                     <h2 class="qik-h2">Untuk host</h2>
                     <ul class="qik-list mt-3">
                         <li>Buat, ubah, dan hapus kuis serta soalnya</li>
@@ -116,7 +116,7 @@
                         <li>Lihat leaderboard dan riwayat kuis yang pernah dibuat</li>
                     </ul>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6 qik-reveal">
                     <h2 class="qik-h2">Untuk pemain</h2>
                     <ul class="qik-list mt-3">
                         <li>Masuk hanya dengan kode room dan nama panggilan</li>
@@ -131,41 +131,10 @@
 
     <!-- CTA penutup -->
     <section class="py-5 qik-cta">
-        <div class="qik-daftar container text-center">
+        <div class="qik-daftar container text-center qik-reveal">
             <h2 class="qik-h2 text-white mb-3">Siap bikin kuis pertamamu?</h2>
             <a class="btn" href="{{ url('/register') }}">Daftar gratis</a>
         </div>
     </section>
 
-</main>
-
 @include('partials.footer')
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('#mainNav a[href*="#"]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-            const url = new URL(link.href, window.location.origin);
-            if (url.pathname !== window.location.pathname || !url.hash) return;
-
-            const hash = url.hash;
-            if (hash === '#beranda') {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                history.replaceState(null, '', hash);
-                return;
-            }
-
-            const target = document.querySelector(hash);
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                history.replaceState(null, '', hash);
-            }
-        });
-    });
-});
-</script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>

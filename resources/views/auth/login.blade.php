@@ -1,11 +1,12 @@
 @php
     $pageTitle = 'Masuk';
     $activeNav = 'login';
+    $pageStyles = ['css/login.css'];
 @endphp
 
 @include('partials.navbar_auth')
 
-<section class="qik-auth">
+<section class="qik-auth qik-auth--login">
     <div class="container">
         <div class="qik-auth-stack">
             <div class="qik-stack qik-stack--backdrop" aria-hidden="true">
@@ -41,18 +42,18 @@
                     </div>
 
                     <div class="qik-field">
-                        <label for="password" class="qik-field-tag qik-field-tag--nama">Kata sandi</label>
+                        <label for="password" class="qik-field-tag qik-field-tag--password">Kata sandi</label>
                         <input type="password" class="qik-input" id="password" name="password"
                             maxlength="72" autocomplete="current-password" required>
                     </div>
 
                     <div class="mt-3">
-                        <label class="d-inline-flex align-items-center gap-2">
+                        <label class="d-inline-flex align-items-center gap-2 qik-remember">
                             <input type="checkbox" name="remember"> Ingat saya
                         </label>
                     </div>
 
-                    <button type="submit" class="btn btn-ink btn-lg w-100">Masuk</button>
+                    <button type="submit" class="btn btn-ink btn-lg">Masuk</button>
                 </form>
 
                 <p class="qik-form-note text-center mt-4 mb-1">

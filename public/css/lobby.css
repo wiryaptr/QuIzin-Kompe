@@ -184,7 +184,18 @@ body {
     margin-bottom: 2.15rem;
 }
 
-/* Opsi 1: Coklat tua hangat + border krem (disarankan, selaras dengan bar bawah) */
+.qik-greet-stack::before {
+    content: "";
+    position: absolute;
+    inset: 6px -6px -7px 6px;
+    background: #E8CA9B;
+    transform: rotate(-1deg);
+    box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.18);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Coklat tua hangat + border krem */
 .qik-greet-panel {
     position: relative;
     z-index: 2;
@@ -202,7 +213,7 @@ body {
     font-family: var(--font-valve-oracle);
     font-weight: 800;
     font-size: clamp(1.15rem, 2.4vw, 1.75rem);
-    line-height: 1.32;
+    line-height: 1.42;
     color: #fff;
     text-transform: uppercase;
     text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.32);
@@ -211,7 +222,8 @@ body {
 .qik-greet-name {
     color: var(--dl-york);
     background: var(--dl-black);
-    padding: 0.06rem 0.6rem;
+    padding: 0.08rem 0.65rem;
+    margin: 0 0.15rem;
     display: inline-block;
     transform: rotate(-1.6deg);
     box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
@@ -273,8 +285,12 @@ body {
     font-family: var(--font-jost);
     font-weight: 800;
     font-size: 1.18rem;
-    color: #fff;
-    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.28);
+    color: var(--dl-black);
+}
+
+.qik-empty-state {
+    color: #2B1703;
+    font-weight: 700;
 }
 
 .qik-count-pill {
@@ -379,6 +395,79 @@ body {
     padding: 1.35rem 1.5rem;
     transform: rotate(-0.4deg);
     box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.26);
+}
+
+.qik-host-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.qik-back-link {
+    color: var(--dl-york);
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: auto;
+    text-align: right;
+}
+
+.qik-back-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+@media (max-width: 575.98px) {
+    .qik-greet-stack::before {
+        inset: 5px -4px -6px 4px;
+        transform: rotate(-0.8deg);
+    }
+
+    .qik-lobby-footer-card {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 1rem !important;
+        padding: 1.25rem 1.15rem;
+    }
+
+    .qik-host-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.95rem;
+        width: 100%;
+    }
+
+    .qik-host-actions form {
+        display: block;
+        width: 100%;
+    }
+
+    .qik-host-actions .btn {
+        display: block;
+        width: calc(100% - 0.6rem);
+        margin: 0 auto !important;
+        text-align: center;
+    }
+
+    .qik-back-link {
+        margin-left: 0;
+        text-align: center;
+        padding-top: 0.25rem;
+    }
+
+    .qik-guest-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .qik-guest-footer form,
+    .qik-guest-footer .btn {
+        display: block;
+        width: 100%;
+        margin: 0 auto !important;
+        text-align: center;
+    }
 }
 
 .qik-pulse-dot {
