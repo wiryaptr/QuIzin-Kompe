@@ -27,16 +27,6 @@
     <div class="qik-play-header-wrap">
         <header class="qik-play-header">
             <div class="qik-quizin-tag">Quizin Kompe</div>
-
-            <div class="qik-header-meta">
-                <span class="qik-pill">ROOM: <strong>{{ $room->code }}</strong></span>
-                <span id="headerParticipantBadge" class="qik-pill {{ $participant ? '' : 'd-none' }}">
-                    PESERTA: <strong id="headerParticipantNick">{{ $participant?->nickname ?? '' }}</strong>
-                </span>
-                <span id="headerScoreBadge" class="qik-pill qik-pill-score {{ $participant ? '' : 'd-none' }}">
-                    <span id="headerParticipantScore">{{ $participant?->total_score ?? 0 }}</span> PTS
-                </span>
-            </div>
         </header>
     </div>
 
@@ -48,8 +38,16 @@
         data-option-styles="{{ e(json_encode($optionStyles)) }}"
         data-letters="{{ e(json_encode($letters)) }}">
         <div class="qik-play-board">
-            <div id="pointToastBanner" class="qik-point-toast d-none" role="status" aria-live="polite">
-                <span id="pointToastText"></span>
+            <div class="qik-status-strip" aria-label="Informasi room dan peserta">
+                <div class="qik-header-meta">
+                    <span class="qik-pill">ROOM: <strong>{{ $room->code }}</strong></span>
+                    <span id="headerParticipantBadge" class="qik-pill {{ $participant ? '' : 'd-none' }}">
+                        PESERTA: <strong id="headerParticipantNick">{{ $participant?->nickname ?? '' }}</strong>
+                    </span>
+                    <span id="headerScoreBadge" class="qik-pill qik-pill-score {{ $participant ? '' : 'd-none' }}">
+                        <span id="headerParticipantScore">{{ $participant?->total_score ?? 0 }}</span> PTS
+                    </span>
+                </div>
             </div>
 
             @if ($totalQuestions === 0)

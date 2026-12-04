@@ -1,10 +1,12 @@
 @php
-    $pageTitle = 'Daftar';$activeNav = 'register';
+    $pageTitle = 'Daftar';
+    $activeNav = 'register';
+    $pageStyles = ['css/register.css'];
 @endphp
 
 @include('partials.navbar_auth')
 
-<section class="qik-auth">
+<section class="qik-auth qik-auth--register">
     <div class="container">
         <div class="qik-auth-stack">
             <div class="qik-stack qik-stack--backdrop" aria-hidden="true">
@@ -46,7 +48,7 @@
                         <input type="password" class="qik-input" id="password" name="password"
                                minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="passwordHelp" required>
                     </div>
-                    <div id="passwordHelp" class="form-text text-light opacity-75">Minimal 8 karakter.</div>
+                    <div id="passwordHelp" class="form-text text-light opacity-75 mb-2">Minimal 8 karakter.</div>
 
                     <div class="qik-field">
                         <label for="password_confirmation" class="qik-field-tag qik-field-tag--confirm-password">Ulangi Sandi</label>
@@ -54,7 +56,7 @@
                                maxlength="72" autocomplete="new-password" required>
                     </div>
 
-                    <button type="submit" class="btn btn-ink btn-lg w-100">Daftar</button>
+                    <button type="submit" class="btn btn-ink btn-lg">Daftar</button>
                 </form>
 
                 <p class="qik-form-note text-center mt-4 mb-0">

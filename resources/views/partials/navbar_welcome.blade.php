@@ -1,16 +1,16 @@
 @php
 if (!function_exists('aria_current')) {
-function aria_current(string $current, ?string $active): string
-{
-return $current === $active ? ' aria-current="page"' : '';
-}
+    function aria_current(string $current, ?string $active): string
+    {
+        return $current === $active ? ' aria-current="page"' : '';
+    }
 }
 
 if (!function_exists('nav_active')) {
-function nav_active(string $key, string $current): string
-{
-return $key === $current ? ' active' : '';
-}
+    function nav_active(string $key, string $current): string
+    {
+        return $key === $current ? ' active' : '';
+    }
 }
 
 $appName = config('app.name', 'QuIzin Kompe');
@@ -24,6 +24,10 @@ $activeNav = $activeNav ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $pageTitle }} | {{ $appName }}</title>
+
+    <link rel="preload" href="{{ asset('assets/fonts/VALVEOracle/VALVEOracle-Medium.ttf') }}" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="{{ asset('assets/fonts/Jost/Jost-400-Book.ttf') }}" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" as="image" href="{{ asset('assets/img/navbar-bg.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +50,7 @@ $activeNav = $activeNav ?? '';
                 </span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            <button class="navbar-toggler qik-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#mainNav" aria-controls="mainNav"
                 aria-expanded="false" aria-label="Buka menu">
                 <span class="navbar-toggler-icon"></span>
@@ -103,41 +107,3 @@ $activeNav = $activeNav ?? '';
     </nav>
 
     <main class="flex-grow-1">
-    </main>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('#mainNav a[href*="#"]').forEach(function(link) {
-                link.addEventListener('click', function(e) {
-                    const url = new URL(link.href, window.location.origin);
-                    if (url.pathname !== window.location.pathname || !url.hash) return;
-
-                    const hash = url.hash;
-                    if (hash === '#beranda') {
-                        e.preventDefault();
-                        window.scrollTo({
-                            top: 0,
-                            behavior: 'smooth'
-                        });
-                        history.replaceState(null, '', hash);
-                        return;
-                    }
-
-                    const target = document.querySelector(hash);
-                    if (target) {
-                        e.preventDefault();
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                        history.replaceState(null, '', hash);
-                    }
-                });
-            });
-        });
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
