@@ -47,10 +47,11 @@
                             maxlength="72" autocomplete="current-password" required>
                     </div>
 
-                    <div class="mt-3">
+                    <div class="mt-3 d-flex justify-content-between align-items-center">
                         <label class="d-inline-flex align-items-center gap-2 qik-remember">
                             <input type="checkbox" name="remember"> Ingat saya
                         </label>
+                        <a href="{{ route('password.request') }}" class="qik-form-note small">Lupa kata sandi?</a>
                     </div>
 
                     <button type="submit" class="btn btn-ink btn-lg">Masuk</button>
