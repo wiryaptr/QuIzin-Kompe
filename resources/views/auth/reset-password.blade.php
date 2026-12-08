@@ -43,7 +43,7 @@
                     </div>
 
                     <div class="qik-field">
-                        <label for="password_confirmation" class="qik-field-tag qik-field-tag--password">Ulangi sandi</label>
+                        <label for="password_confirmation" class="qik-field-tag qik-field-tag--confirm-password">Ulangi sandi</label>
                         <input type="password" class="qik-input" id="password_confirmation" name="password_confirmation"
                             minlength="8" maxlength="72" autocomplete="new-password" required>
                     </div>
