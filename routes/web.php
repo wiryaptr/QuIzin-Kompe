@@ -11,6 +11,7 @@ use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\QuizAIGenerateController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -44,6 +45,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('quizzes/{quiz}/stats', [QuizController::class, 'stats'])->name('quizzes.stats');
 
+    Route::post('/quizzes/{quiz}/questions/generate', QuizAIGenerateController::class)
+        ->middleware('throttle:5,1')
+        ->name('quizzes.questions.generate');
     Route::resource('quizzes', QuizController::class);
     Route::resource('quizzes.questions', QuestionController::class)
         ->shallow()
