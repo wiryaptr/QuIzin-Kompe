@@ -52,7 +52,7 @@
             </span>
         </a>
 
-        <div class="qik-navbar-actions d-none d-lg-inline-grid">
+        <div class="qik-navbar-actions">
             <span class="qik-actions-sheet" aria-hidden="true"></span>
             @auth
                 <span class="qik-btn-warp qik-btn-warp-left">

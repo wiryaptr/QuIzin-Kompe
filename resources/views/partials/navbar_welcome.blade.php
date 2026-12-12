@@ -53,7 +53,7 @@ $activeNav = $activeNav ?? '';
             <button class="navbar-toggler qik-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#mainNav" aria-controls="mainNav"
                 aria-expanded="false" aria-label="Buka menu">
-                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>   
             </button>
 
             <div class="collapse navbar-collapse" id="mainNav">

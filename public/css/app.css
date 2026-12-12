@@ -147,7 +147,6 @@ a {
     text-decoration: none;
     color: var(--btn-ink);
     filter: drop-shadow(3px 5px 0 var(--shadow));
-    transition: transform 0.16s ease, color 0.16s ease;
 }
 
 .btn::before {
@@ -158,7 +157,6 @@ a {
     background: var(--sheet-light);
     clip-path: var(--colored-paper-container);
     transform: rotate(1deg);
-    transition: transform 0.16s ease;
     pointer-events: none;
 }
 
@@ -170,7 +168,6 @@ a {
     background: var(--btn-face);
     clip-path: var(--colored-paper-container);
     transform: rotate(-1deg);
-    transition: transform 0.16s ease, background-color 0.16s ease;
     pointer-events: none;
 }
 
@@ -330,7 +327,6 @@ a {
     line-height: 1;
     white-space: nowrap;
     transform: rotate(-2.4deg);
-    transition: transform 0.16s ease;
 }
 
 .qik-brand-link:hover .qik-brand-shape,
@@ -516,9 +512,7 @@ a {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--dl-orange);
-    border: 2px solid rgba(7, 7, 7, 0.32);
-    transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    background: var(--dl-orange);   
 }
 
 .qik-btn-text {
@@ -527,12 +521,11 @@ a {
     padding: 0.1rem 1.35rem;
     text-align: center;
     color: var(--dl-ivory);
-    font-family: var(--font-valve-oracle);
+    font-family: var(--font-valve-pulp);
     font-weight: 700;
     font-size: 1.2rem;
     letter-spacing: 0.01em;
     text-decoration: none;
-    transition: color 0.16s ease;
 }
 
 .qik-btn-warp-left {
@@ -558,22 +551,14 @@ a {
 
 .qik-btn-warp-left:hover .qik-btn-shape,
 .qik-btn-warp-left:focus-within .qik-btn-shape {
-    transform: scale(1.08) rotate(-2.5deg);
-    background: var(--dl-ivory);
-    border-color: var(--dl-black);
+    transform: scale(1.1) rotate(-2.5deg);
 }
 
 .qik-btn-warp-right:hover .qik-btn-shape,
 .qik-btn-warp-right:focus-within .qik-btn-shape {
-    transform: scale(1.08) rotate(3deg);
-    background: var(--dl-ivory);
-    border-color: var(--dl-black);
+    transform: scale(1.1) rotate(3deg); 
 }
-
-.qik-btn-warp-left:hover .qik-btn-text,
-.qik-btn-warp-left:focus-within .qik-btn-text,
-.qik-btn-warp-right:hover .qik-btn-text,
-.qik-btn-warp-right:focus-within .qik-btn-text,
+    
 .qik-btn-warp:active .qik-btn-text,
 .qik-btn-warp:focus-visible .qik-link-text {
     color: var(--dl-orange);
@@ -581,6 +566,8 @@ a {
 
 .qik-btn-warp:active .qik-btn-shape,
 .qik-btn-warp:focus-visible .qik-btn-shape {
+    background: var(--dl-ivory);
+    border-color: var(--dl-black);
     background: var(--dl-ivory);
     border-color: var(--dl-black);
 }
@@ -601,7 +588,19 @@ a {
 
 /* ---------- Hero ---------- */
 .qik-hero {
-    background: #555555;
+    background-color: #181818;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(24, 24, 24, 0.2) 2%,
+            rgba(24, 24, 24, 0.43) 35%,
+            rgba(24, 24, 24, 1) 63%,
+            #181818 75%
+        ),
+        url('../assets/img/hero-building-halftone.png');
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 100% 100%, 80% auto;
     padding: clamp(3.5rem, 6.5vw, 5.25rem) 0 clamp(3rem, 5vw, 4.5rem);
 }
 
@@ -670,6 +669,17 @@ a {
     transform: rotate(1.9deg);
 }
 
+.qik-hero .qik-display {
+    paint-order: stroke fill;
+    -webkit-text-stroke: 10px var(--dl-black);
+    text-shadow: 3px 4px 0 var(--dl-black);
+}
+
+.qik-hero .qik-lead {
+    paint-order: stroke fill;
+    -webkit-text-stroke: 5px var(--dl-black);
+    text-shadow: 2px 2px 0 var(--dl-black);
+}
 /* ---------- Komponen Form ---------- */
 .qik-form-title {
     margin: 0;
@@ -738,7 +748,7 @@ a {
     border-radius: 0;
     background: var(--dl-paper-w);
     color: var(--dl-black);
-    font-family: var(--font-jost);
+    font-family: var(--font-valve-pulp);
     font-size: 1.2rem;
 }
 
@@ -762,7 +772,7 @@ a {
 }
 
 .qik-code {
-    font-family: var(--font-valve-oracle);
+    font-family: var(--font-valve-pulp);
     font-weight: 800;
     font-size: 2.6rem;
     letter-spacing: .3em;
@@ -773,7 +783,7 @@ a {
 
 .qik-code::placeholder {
     letter-spacing: .3em;
-    opacity: .35;
+    opacity: 1;
 }
 
 .qik-join-input:focus {
@@ -818,7 +828,8 @@ a {
 }
 
 .qik-section-alt {
-    background: #555555;
+    background-color: #6B3C07;
+    background-image: linear-gradient(180deg, #6B3C07 0%, #6B3C07    100%);
 }
 
 .qik-section,
@@ -900,7 +911,6 @@ a {
     color: #fff;
     font-family: var(--font-jost);
     font-weight: 800;
-    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .qik-steps li:hover .qik-step-no {
@@ -918,7 +928,7 @@ a {
 }
 
 .qik-list li::marker {
-    color: var(--qik-coral);
+    color: var(--dl-paper);
 }
 
 .qik-cta {
@@ -930,11 +940,11 @@ a {
 }
 
 label {
-    font-family: var(--font-jost);
+    font-family: var(--font-valve-pulp);
 }
 
 input::placeholder {
-    font-family: var(--font-jost);
+    font-family: var(--font-valve-pulp);
 }
 
 /* ---------- Footer ---------- */
@@ -1039,11 +1049,8 @@ button:focus-visible,
 }
 
 /* ---------- Responsif Tablet & Mobile ---------- */
+/* ---------- Responsif Tablet & Mobile ---------- */
 @media (max-width: 991.98px) {
-    .qik-navbar-actions {
-        display: none;
-    }
-
     .qik-brand-link {
         margin: 0.15rem 0.4rem 0.15rem 0.35rem;
         max-width: calc(100% - 70px);
@@ -1075,17 +1082,37 @@ button:focus-visible,
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .qik-navbar .navbar-nav {
-        align-items: flex-start;
-        gap: 0.85rem;
+    #mainNav .navbar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
         margin: 0 0 1rem;
     }
 
+    #mainNav .qik-paper-link {
+        white-space: nowrap;
+    }
+
     .qik-navbar-actions {
+        display: inline-grid;
         margin: 0.35rem 0 0.25rem 0.25rem;
     }
 
     .qik-hero {
+        background-color: #181818;
+        background-image:
+            linear-gradient(
+                to bottom,
+                rgba(24, 24, 24, 0.2) 10%,
+                rgba(24, 24, 24, 0.28) 22%,
+                rgba(24, 24, 24, 0.88) 68%,
+                #181818 76%
+            ),
+            url('../assets/img/hero-building-halftone.png');
+        background-position: center, center top;
+        background-size: 110% 100%, cover;
         padding-top: 2.75rem;
         padding-bottom: 3.25rem;
     }
@@ -1113,142 +1140,4 @@ button:focus-visible,
         top: -0.65rem;
         font-size: 0.85rem;
     }
-}
-
-@media (max-width: 575.98px) {
-
-    .qik-hero .container,
-    .qik-section .container,
-    .qik-section-alt .container,
-    .qik-cta .container,
-    .qik-footer .container {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
-    }
-
-    .qik-display {
-        font-size: clamp(2rem, 8.5vw, 2.6rem);
-    }
-
-    .qik-lead {
-        font-size: 1rem;
-    }
-
-    .qik-hero-cta {
-        gap: 0.75rem;
-    }
-
-    .qik-hero-cta .btn {
-        --bs-btn-font-size: 1.02rem;
-        padding: 0.52em 1.25em;
-        margin: 0.35rem 0.35rem;
-    }
-
-    .qik-stack {
-        padding: 1.35rem 0.5rem;
-    }
-
-    .qik-stack-sheet--front {
-        transform: translate(-8px, -4px) rotate(-3deg) scale(0.95, 1.02);
-    }
-
-    .qik-stack-card {
-        padding: 1.75rem 1.1rem 2rem;
-    }
-
-    .qik-form-title {
-        font-size: 1.65rem;
-    }
-
-    .qik-input {
-        height: 4.1rem;
-    }
-
-    .qik-code {
-        font-size: 2.15rem;
-        letter-spacing: 0.2em;
-        padding: 0.55rem 0.65rem;
-    }
-
-    .qik-code::placeholder {
-        letter-spacing: 0.2em;
-    }
-
-    .qik-daftar .btn {
-        font-size: 1.35rem;
-    }
-
-    .qik-steps {
-        gap: 1.25rem;
-    }
-
-    .qik-step-no {
-        width: 2.15rem;
-        height: 2.15rem;
-        font-size: 0.95rem;
-    }
-}
-
-@font-face {
-    font-family: 'Jost';
-    src: url('../assets/fonts/Jost/Jost-400-Book.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Jost';
-    src: url('../assets/fonts/Jost/Jost-400-BookItalic.ttf') format('truetype');
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Jost';
-    src: url('../assets/fonts/Jost/Jost-500-Medium.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Jost';
-    src: url('../assets/fonts/Jost/Jost-700-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Valve Oracle';
-    src: url('../assets/fonts/VALVEOracle/VALVEOracle-Medium.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Valve Oracle';
-    src: url('../assets/fonts/VALVEOracle/VALVEOracle-SemiBold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: italic;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Valve Oracle';
-    src: url('../assets/fonts/VALVEOracle/VALVEOracle-Thin.ttf') format('truetype');
-    font-weight: 100;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Valve Pulp';
-    src: url('../assets/fonts/VALVEPulp/VALVEPulp-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
 }

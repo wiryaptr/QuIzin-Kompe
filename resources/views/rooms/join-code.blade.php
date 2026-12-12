@@ -47,8 +47,8 @@
                             name="code"
                             value="{{ old('code') }}"
                             class="qk-name-input text-uppercase"
-                            placeholder="Contoh: MSU05U"
-                            maxlength="12"
+                            placeholder="ABC123"
+                            maxlength="6"
                             required
                             autofocus
                         >
