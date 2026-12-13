@@ -1,16 +1,16 @@
 @php
 if (!function_exists('aria_current')) {
-    function aria_current(string $current, ?string $active): string
-    {
-        return $current === $active ? ' aria-current="page"' : '';
-    }
+function aria_current(string $current, ?string $active): string
+{
+return $current === $active ? ' aria-current="page"' : '';
+}
 }
 
 if (!function_exists('nav_active')) {
-    function nav_active(string $key, string $current): string
-    {
-        return $key === $current ? ' active' : '';
-    }
+function nav_active(string $key, string $current): string
+{
+return $key === $current ? ' active' : '';
+}
 }
 
 $appName = config('app.name', 'QuIzin Kompe');
@@ -53,7 +53,7 @@ $activeNav = $activeNav ?? '';
             <button class="navbar-toggler qik-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#mainNav" aria-controls="mainNav"
                 aria-expanded="false" aria-label="Buka menu">
-                <span class="navbar-toggler-icon"></span>   
+                <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="mainNav">
@@ -77,8 +77,7 @@ $activeNav = $activeNav ?? '';
                         </span>
                     </li>
                 </ul>
-                <div class="qik-navbar-actions">
-                    <span class="qik-actions-sheet" aria-hidden="true"></span>
+                <div class="qik-navbar-actions d-flex align-items-center gap-2">
                     @auth
                     <span class="qik-btn-warp qik-btn-warp-left">
                         <span class="qik-btn-shape"></span>
@@ -92,16 +91,17 @@ $activeNav = $activeNav ?? '';
                         </form>
                     </span>
                     @else
-                    <span class="qik-btn-warp qik-btn-warp-left">
+                    <span class="qik-btn-warp qik-btn-warp-left qik-auth-chip qik-auth-chip--login">
                         <span class="qik-btn-shape"></span>
                         <a class="qik-btn-text" {!! aria_current('login', $activeNav) !!} href="{{ url('/login') }}">Masuk</a>
                     </span>
-                    <span class="qik-btn-warp qik-btn-warp-right">
+                    <span class="qik-btn-warp qik-btn-warp-right qik-auth-chip qik-auth-chip--register">
                         <span class="qik-btn-shape"></span>
                         <a class="qik-btn-text" {!! aria_current('register', $activeNav) !!} href="{{ url('/register') }}">Daftar</a>
                     </span>
                     @endauth
                 </div>
+
             </div>
         </div>
     </nav>

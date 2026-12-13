@@ -44,7 +44,7 @@ class LeaderboardController extends Controller
         $seedInt = (int) $roomSeed;
 
         $sortedById = collect($participants)
-            ->sortBy(fn ($p) => (int) data_get($p, 'id', 0))
+            ->sortBy(fn($p) => (int) data_get($p, 'id', 0))
             ->values();
 
         $map = [];
@@ -107,7 +107,7 @@ class LeaderboardController extends Controller
         $totalQuestions = $questions->count();
 
         $allRoomAnswers = $room->participants
-            ? $room->participants->flatMap(fn ($p) => $p->answers ?? collect())
+            ? $room->participants->flatMap(fn($p) => $p->answers ?? collect())
             : collect();
 
         $themeMap = $this->buildParticipantThemeMap($room->code, $room->participants ?? collect());
@@ -181,8 +181,8 @@ class LeaderboardController extends Controller
                     ?? 'Soal tanpa teks'
                 );
 
-                $qAnswers = $allRoomAnswers->filter(fn ($ans) => (int) data_get($ans, 'question_id', 0) === $qId);
-                $correctCount = $qAnswers->filter(fn ($ans) => (bool) data_get($ans, 'is_correct', false))->count();
+                $qAnswers = $allRoomAnswers->filter(fn($ans) => (int) data_get($ans, 'question_id', 0) === $qId);
+                $correctCount = $qAnswers->filter(fn($ans) => (bool) data_get($ans, 'is_correct', false))->count();
                 $totalAnswered = $qAnswers->count();
                 $wrongCount = max(0, $totalAnswered - $correctCount);
                 $accuracyPct = $totalAnswered > 0 ? (int) round(($correctCount / $totalAnswered) * 100) : 0;
@@ -253,7 +253,7 @@ class LeaderboardController extends Controller
                         ?? 'Soal tanpa teks'
                     );
 
-                    $ans = $pAnswers->first(fn ($a) => (int) data_get($a, 'question_id', 0) === $qId);
+                    $ans = $pAnswers->first(fn($a) => (int) data_get($a, 'question_id', 0) === $qId);
                     $options = collect(data_get($question, 'options', []))->values();
 
                     $optionMapById = [];
@@ -372,6 +372,37 @@ class LeaderboardController extends Controller
                 'total_games_played' => $histories->count(),
                 'histories' => $histories,
             ],
+        ]);
+    }
+
+    public function historyPage(Request $request)
+    {
+        $user = $request->user();
+
+        $histories = Participant::where('user_id', $user->id)
+            ->with(['room.quiz:id,title,description'])
+            ->withCount([
+                'answers as correct_answers_count' => function ($query) {
+                    $query->where('is_correct', true);
+                },
+                'answers as answered_questions_count',
+            ])
+            ->latest('created_at')
+            ->get();
+
+        $totalGames = $histories->count();
+        $totalScore = (int) $histories->sum('total_score');
+        $totalCorrect = (int) $histories->sum('correct_answers_count');
+        $totalAnswered = (int) $histories->sum('answered_questions_count');
+        $accuracyPct = $totalAnswered > 0 ? (int) round(($totalCorrect / $totalAnswered) * 100) : 0;
+
+        return view('reports.index', [
+            'histories' => $histories,
+            'totalGames' => $totalGames,
+            'totalScore' => $totalScore,
+            'totalCorrect' => $totalCorrect,
+            'totalAnswered' => $totalAnswered,
+            'accuracyPct' => $accuracyPct,
         ]);
     }
 }

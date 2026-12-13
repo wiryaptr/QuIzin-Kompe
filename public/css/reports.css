@@ -1,0 +1,264 @@
+/* reports.css — Riwayat & Skor dengan gaya paper-cut konsisten dengan Dashboard */
+
+.qik-rep-heading {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.qik-rep-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+}
+
+@media (max-width: 767.98px) {
+    .qik-rep-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.qik-rep-stat-card {
+    position: relative;
+    background: #eff0f3;
+    color: var(--dl-black, #070707);
+    border: 2px solid var(--dl-black, #070707);
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.3);
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.qik-rep-stat-card:nth-child(1) {
+    border-top: 6px solid var(--dl-york, #FFE14D);
+    transform: rotate(-0.7deg);
+}
+
+.qik-rep-stat-card:nth-child(2) {
+    border-top: 6px solid var(--dl-orange, #DD6638);
+    transform: rotate(0.5deg);
+}
+
+.qik-rep-stat-card:nth-child(3) {
+    border-top: 6px solid var(--dl-vitality, #74B01C);
+    transform: rotate(-0.4deg);
+}
+
+.qik-rep-stat-label {
+    font-family: var(--font-valve-oracle);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: rgba(7, 7, 7, 0.72);
+}
+
+.qik-rep-stat-value {
+    font-family: var(--font-valve-oracle);
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--dl-black, #070707);
+}
+
+.qik-rep-stat-sub {
+    font-family: var(--font-jost);
+    font-size: 0.8rem;
+    color: rgba(7, 7, 7, 0.72);
+}
+
+.qik-rep-sheet {
+    background: #eff0f3;
+    color: var(--dl-black, #070707);
+    border: 2px solid var(--dl-black, #070707);
+    box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.32);
+    padding: 1.4rem 1.45rem 1.65rem;
+}
+
+.qik-rep-sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 2px dashed rgba(7, 7, 7, 0.22);
+}
+
+.qik-rep-sheet-title {
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--dl-black, #070707);
+}
+
+.qik-rep-back-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-family: var(--font-valve-pulp);
+    font-size: 0.88rem;
+    font-weight: 700;
+    background: var(--dl-black, #070707);
+    color: var(--dl-ivory, #F7E9D5);
+    padding: 0.32rem 0.8rem;
+    border: 1.5px solid var(--dl-black, #070707);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.qik-rep-back-btn:hover {
+    background: var(--dl-orange, #DD6638);
+    color: var(--dl-ivory, #F7E9D5);
+    transform: translateY(-2px);
+}
+
+.qik-rep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.qik-rep-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #ffffff;
+    border: 2px solid var(--dl-black, #070707);
+    border-left: 8px solid var(--rep-accent, var(--dl-orange, #DD6638));
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.22);
+    padding: 0.95rem 1.1rem;
+    transform: rotate(var(--rep-rot, 0deg));
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.qik-rep-item:hover {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 6px 7px 0 rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 767.98px) {
+    .qik-rep-sheet {
+        padding: 1.1rem 1rem 1.25rem;
+    }
+
+    .qik-rep-item {
+        flex-direction: column;
+        align-items: stretch;
+        transform: none;
+    }
+
+    .qik-rep-item:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.qik-rep-item-main {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.qik-rep-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.4rem;
+}
+
+.qik-rep-quiz-chip {
+    background: var(--rep-accent, var(--dl-orange, #DD6638));
+    color: var(--dl-black, #070707);
+    font-family: var(--font-valve-oracle);
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--dl-black, #070707);
+}
+
+.qik-rep-room-code,
+.qik-rep-status {
+    font-family: var(--font-valve-oracle);
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: #141414;
+    color: var(--dl-ivory, #F7E9D5);
+    padding: 0.1rem 0.5rem;
+}
+
+.qik-rep-quiz-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-valve-oracle);
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--dl-black, #070707);
+}
+
+.qik-rep-submeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-jost);
+    font-size: 0.82rem;
+    color: rgba(7, 7, 7, 0.75);
+}
+
+.qik-rep-item-side {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+}
+
+@media (max-width: 767.98px) {
+    .qik-rep-item-side {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.qik-rep-score-box {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    background: var(--rep-badge-bg, #070707);
+    color: var(--rep-badge-fg, #FFE14D);
+    border: 2px solid var(--dl-black, #070707);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+    padding: 0.38rem 0.8rem;
+}
+
+.qik-rep-score-num {
+    font-family: var(--font-valve-oracle);
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.qik-rep-score-unit {
+    font-family: var(--font-valve-oracle);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.qik-rep-detail-link {
+    font-family: var(--font-valve-oracle);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--dl-black, #070707);
+    text-decoration: none;
+    border-bottom: 2px solid var(--dl-orange, #DD6638);
+    padding-bottom: 0.05rem;
+}
+
+.qik-rep-detail-link:hover {
+    color: var(--dl-orange, #DD6638);
+}
