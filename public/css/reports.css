@@ -37,12 +37,12 @@
 }
 
 .qik-rep-stat-card:nth-child(2) {
-    border-top: 6px solid var(--dl-orange, #DD6638);
+    border-top: 6px solid var(--dl-broadway, #60CDE3);
     transform: rotate(0.5deg);
 }
 
 .qik-rep-stat-card:nth-child(3) {
-    border-top: 6px solid var(--dl-vitality, #74B01C);
+    border-top: 6px solid var(--dl-greenwhich, #97DA79);
     transform: rotate(-0.4deg);
 }
 

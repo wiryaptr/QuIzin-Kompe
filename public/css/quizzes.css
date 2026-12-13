@@ -1,13 +1,11 @@
-/* quizzes.css — styling halaman Quizzku (/quizzes) & Buat Kuis (/quizzes/create) */
-
 /* ---------- Wrapper Utama (Cokelat Halftone) ---------- */
 .qik-quizpage-wrapper {
     position: relative;
     min-height: calc(100vh - 82px);
     background-color: #E2C380;
     background-image:
-        radial-gradient(rgba(107, 60, 7, 0.18) 1.2px, transparent 1.4px),
-        linear-gradient(160deg, #E6CA88 0%, #D9AE72 100%);
+    radial-gradient(rgba(107, 60, 7, 0.18) 1.2px, transparent 1.4px),
+    linear-gradient(160deg, #E6CA88 0%, #D9AE72 100%);
     background-size: 14px 14px, 100% 100%;
     background-repeat: repeat, no-repeat;
     padding: 2.5rem 1rem 5rem;
@@ -450,6 +448,7 @@
 .qik-create-stack {
     margin-top: 0.5rem;
     padding: 2.25rem 1.75rem;
+    margin-bottom: 20rem;
 }
 
 .qik-create-card {

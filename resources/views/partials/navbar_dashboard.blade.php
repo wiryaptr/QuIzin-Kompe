@@ -62,12 +62,26 @@ $navAvatarUrl = ($navUser && !empty($navUser->avatar))
             }
 
             // Fallback jika Bootstrap JS gagal dimuat (offline/blocked)
-            const navToggler = document.querySelector('[data-bs-target="#dashboardNav"]');
+            const navToggler = document.getElementById('qikDashboardToggler');
             const navCollapse = document.getElementById('dashboardNav');
-            if (navToggler && navCollapse && typeof window.bootstrap === 'undefined') {
-                navToggler.addEventListener('click', function() {
-                    const expanded = navCollapse.classList.toggle('show');
-                    navToggler.setAttribute('aria-expanded', expanded);
+            if (navToggler && navCollapse) {
+                navToggler.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (window.bootstrap && window.bootstrap.Collapse) {
+                        const bsCollapse = window.bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false });
+                        bsCollapse.toggle();
+                    } else {
+                        const expanded = navCollapse.classList.toggle('show');
+                        navToggler.setAttribute('aria-expanded', expanded);
+                    }
+                });
+
+                navCollapse.addEventListener('shown.bs.collapse', function() {
+                    navToggler.setAttribute('aria-expanded', 'true');
+                });
+
+                navCollapse.addEventListener('hidden.bs.collapse', function() {
+                    navToggler.setAttribute('aria-expanded', 'false');
                 });
             }
         });
@@ -87,7 +101,8 @@ $navAvatarUrl = ($navUser && !empty($navUser->avatar))
                 </span>
             </a>
 
-            <button class="navbar-toggler qik-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false" aria-label="Toggle navigation">
+           <button class="navbar-toggler qik-toggler" id="qikDashboardToggler" type="button"
+                aria-controls="dashboardNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 

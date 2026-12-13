@@ -1,44 +1,4 @@
 /* app.css — tema utama & komponen bersama di atas Bootstrap 5.3 */
-:root {
-    --colored-paper-container: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-
-    --dl-orange: #DD6638;
-    --dl-broadway: #60CDE3;
-    --dl-greenwhich: #97DA79;
-    --dl-york: #FFE14D;
-    --dl-black: #070707;
-    --dl-ivory: #F7E9D5;
-    --dl-weapon: #D5903F;
-    --dl-vitality: #74B01C;
-    --dl-spirit: #C288F0;
-    --dl-restorative: #00FF9A;
-    --dl-souls: #60CDE3;
-
-    --dl-abram: #2193AE;
-    --dl-wraith: #954E7A;
-    --dl-viscous: #8AC365;
-    --dl-greytalon: #61B083;
-    --dl-vindicta: #87A8B8;
-    --dl-infernus: #FF472E;
-    --dl-mcginnis: #466A9C;
-    --dl-haze: #AE6231;
-    --dl-ladygeist: #088A5C;
-    --dl-mirage: #87683C;
-    --dl-thelash: #444C57;
-    --dl-seven: #EC963F;
-    --dl-yamato: #6F9181;
-    --dl-warden: #566279;
-    --dl-bebop: #A04835;
-    --dl-paradox: #993A53;
-    --dl-dynamo: #D0BA46;
-    --dl-shiv: #A53D88;
-
-    --dl-paper: #EECC99;
-    --dl-paper-2: #B88756;
-    --dl-paper-w: #eff0f3;
-    --bg-gray: #1e1e1e;
-    --qik-coral: var(--dl-orange);
-
     /* ---------- Font Faces (WOFF2) ---------- */
 @font-face {
     font-family: 'Jost';
@@ -103,6 +63,46 @@
     font-style: normal;
     font-display: swap;
 }
+
+:root {
+    --colored-paper-container: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+
+    --dl-orange: #DD6638;
+    --dl-broadway: #60CDE3;
+    --dl-greenwhich: #97DA79;
+    --dl-york: #FFE14D;
+    --dl-black: #070707;
+    --dl-ivory: #F7E9D5;
+    --dl-weapon: #D5903F;
+    --dl-vitality: #74B01C;
+    --dl-spirit: #C288F0;
+    --dl-restorative: #00FF9A;
+    --dl-souls: #60CDE3;
+
+    --dl-abram: #2193AE;
+    --dl-wraith: #954E7A;
+    --dl-viscous: #8AC365;
+    --dl-greytalon: #61B083;
+    --dl-vindicta: #87A8B8;
+    --dl-infernus: #FF472E;
+    --dl-mcginnis: #466A9C;
+    --dl-haze: #AE6231;
+    --dl-ladygeist: #088A5C;
+    --dl-mirage: #87683C;
+    --dl-thelash: #444C57;
+    --dl-seven: #EC963F;
+    --dl-yamato: #6F9181;
+    --dl-warden: #566279;
+    --dl-bebop: #A04835;
+    --dl-paradox: #993A53;
+    --dl-dynamo: #D0BA46;
+    --dl-shiv: #A53D88;
+
+    --dl-paper: #EECC99;
+    --dl-paper-2: #B88756;
+    --dl-paper-w: #eff0f3;
+    --bg-gray: #1e1e1e;
+    --qik-coral: var(--dl-orange);
 
     --font-jost: 'Jost', "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-valve-oracle: 'Valve Oracle', 'Bricolage Grotesque', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -450,6 +450,7 @@ a {
     font-size: 1.1rem;
     font-variant: small-caps;
     text-decoration: none;
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.35);
 }
 
 .qik-link-shape {
@@ -580,7 +581,6 @@ a {
     min-width: 100%;
     min-height: 100%;
     background: var(--dl-orange);
-    transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
 .qik-btn-shape {
@@ -601,7 +601,7 @@ a {
     padding: 0.2rem 1.25rem;
     text-align: center;
     color: var(--dl-ivory);
-    font-family: var(--font-valve-oracle);
+    font-family: var(--font-valve-pulp);
     font-weight: 800;
     font-size: 1.05rem;
     line-height: 1.2;
@@ -624,7 +624,7 @@ a {
 }
 
 .qik-btn-warp-right .qik-btn-shape {
-    background: var(--dl-weapon);
+    background: var(--dl-orange);
 }
 
 .qik-btn-warp-left .qik-btn-shape {
@@ -647,13 +647,13 @@ a {
 
 .qik-btn-warp:active .qik-btn-text,
 .qik-btn-warp:focus-visible .qik-btn-text {
-    color: var(--dl-black);
+    color: var(--dl-orange);
     text-shadow: none;
 }
 
 .qik-btn-warp:active .qik-btn-shape,
 .qik-btn-warp:focus-visible .qik-btn-shape {
-    background: var(--dl-york);
+    background: var(--dl-ivory);
 }
 
 .qik-btn-text[aria-current="page"],

@@ -87,10 +87,7 @@ $avatarUrl = !empty($user->avatar) ? \Illuminate\Support\Facades\Storage::url($u
                     </div>
                 </div>
 
-                <div class="qik-prof-shortcuts">
-                    <a href="{{ url('/quizzes') }}" class="qik-prof-shortcut-btn">Quizzku</a>
-                    <a href="{{ url('/reports') }}" class="qik-prof-shortcut-btn is-alt">Riwayat &amp; Skor</a>
-                </div>
+        
             </aside>
 
             {{-- Kolom Kanan: Form Edit Profil --}}
