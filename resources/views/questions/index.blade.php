@@ -1,3 +1,4 @@
+@include('quizzes.show', ['questions' => $questions])
 <!DOCTYPE html>
 <html lang="id">
 <head>

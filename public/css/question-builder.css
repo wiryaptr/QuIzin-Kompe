@@ -1,0 +1,876 @@
+/* question-builder.css — tampilan kelola soal (gaya Wayground) & modal editor soal (gaya play.css) */
+
+/* ---------- Wrapper Halaman ---------- */
+.qik-qb-wrapper {
+    position: relative;
+    min-height: calc(100vh - 82px);
+    background-color: #E2C380;
+    background-image:
+        radial-gradient(rgba(107, 60, 7, 0.18) 1.2px, transparent 1.4px),
+        linear-gradient(160deg, #E6CA88 0%, #D9AE72 100%);
+    background-size: 14px 14px, 100% 100%;
+    padding: 2.25rem 1rem 5rem;
+}
+
+.qik-qb-container {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* ---------- Top Bar & Judul Kuis ---------- */
+.qik-qb-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.qik-qb-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.qik-qb-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    background: var(--dl-black);
+    color: var(--dl-ivory);
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.28);
+    transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.qik-qb-back-btn:hover {
+    background: var(--dl-york);
+    color: var(--dl-black);
+    transform: translateY(-2px);
+}
+
+.qik-qb-title-badge {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    padding: 0.45rem 1.35rem;
+    transform: rotate(-1.1deg);
+    filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.3));
+}
+
+.qik-qb-title-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--dl-orange);
+}
+
+.qik-qb-title-badge h1 {
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    line-height: 1.15;
+    color: var(--dl-ivory);
+}
+
+.qik-qb-quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.qik-qb-quiz-actions .btn {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.qik-btn-dark {
+    --btn-bg: var(--dl-black);
+    --btn-fg: var(--dl-ivory);
+    --btn-hover-bg: var(--dl-ivory);
+    --btn-hover-fg: var(--dl-black);
+}
+
+.qik-btn-danger {
+    --btn-bg: var(--dl-infernus);
+    --btn-fg: #ffffff;
+    --btn-hover-bg: var(--dl-black);
+    --btn-hover-fg: #ffffff;
+}
+
+.qik-btn-ai {
+    --btn-bg: var(--dl-spirit);
+    --btn-fg: var(--dl-black);
+    --btn-hover-bg: var(--dl-black);
+    --btn-hover-fg: var(--dl-spirit);
+}
+
+.qik-qb-description {
+    max-width: 780px;
+    margin: 0 0 1.35rem;
+    padding: 0.65rem 1rem;
+    background: rgba(255, 255, 255, 0.55);
+    border-left: 4px solid var(--dl-black);
+    color: var(--dl-black);
+    font-family: var(--font-jost);
+    font-weight: 500;
+    font-size: 0.98rem;
+}
+
+/* ---------- Flash Alerts ---------- */
+.qik-qb-alert {
+    padding: 0.75rem 1.15rem;
+    margin-bottom: 1.25rem;
+    border: 2px solid var(--dl-black);
+    font-family: var(--font-jost);
+    font-weight: 700;
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.qik-qb-alert--success {
+    background: var(--dl-vitality);
+    color: #ffffff;
+}
+
+.qik-qb-alert--error {
+    background: var(--dl-infernus);
+    color: #ffffff;
+}
+
+/* ---------- Grid 2 Kolom (Daftar Soal + Sidebar) ---------- */
+.qik-qb-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 1.75rem;
+    align-items: start;
+}
+
+@media (max-width: 991.98px) {
+    .qik-qb-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Header Daftar Soal ---------- */
+.qik-qb-list-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.15rem;
+    margin-bottom: 1.15rem;
+    background: var(--dl-black);
+    color: var(--dl-ivory);
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.qik-qb-list-header .btn {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.qik-qb-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-jost);
+    font-size: 0.98rem;
+}
+
+.qik-qb-dot {
+    color: var(--dl-york);
+}
+
+/* ---------- Empty State ---------- */
+.qik-qb-empty-card {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--dl-paper-w);
+    border: 2px solid var(--dl-black);
+    box-shadow: 6px 7px 0 rgba(0, 0, 0, 0.25);
+    color: var(--dl-black);
+}
+
+.qik-qb-empty-card h3 {
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    margin-bottom: 0.45rem;
+}
+
+.qik-qb-empty-card p {
+    margin-bottom: 1.25rem;
+    color: #3d3832;
+}
+
+/* ---------- Kartu Pertanyaan (Gaya Wayground + Tema Kertas) ---------- */
+.qik-qcard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.qik-qcard {
+    background: var(--dl-paper-w);
+    border: 2px solid var(--dl-black);
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.24);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.qik-qcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 7px 8px 0 rgba(0, 0, 0, 0.28);
+}
+
+.qik-qcard-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 1.15rem;
+    background: #e3e5ea;
+    border-bottom: 2px solid rgba(7, 7, 7, 0.15);
+}
+
+.qik-qcard-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.qik-qcard-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0.55rem;
+    background: var(--dl-black);
+    color: var(--dl-york);
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.qik-qcard-type {
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: #3d3a35;
+}
+
+.qik-qcard-time {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    background: #ffffff;
+    border: 1px solid rgba(7, 7, 7, 0.25);
+    color: var(--dl-black);
+    font-family: var(--font-jost);
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.qik-qcard-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.qik-qcard-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border: 2px solid var(--dl-black);
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.qik-qcard-tool-btn:hover {
+    transform: translateY(-1px);
+}
+
+.qik-qcard-tool-btn--edit {
+    background: var(--dl-york);
+    color: var(--dl-black);
+}
+
+.qik-qcard-tool-btn--delete {
+    background: var(--dl-infernus);
+    color: #ffffff;
+}
+
+.qik-qcard-body {
+    padding: 1.15rem 1.25rem 1.35rem;
+    color: var(--dl-black);
+}
+
+.qik-qcard-question {
+    margin: 0 0 1rem;
+    font-family: var(--font-valve-oracle);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.38;
+    color: var(--dl-black);
+    word-break: break-word;
+}
+
+/* Grid 2 Kolom Opsi Jawaban di Kartu Daftar Soal */
+.qik-qcard-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .qik-qcard-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+.qik-qcard-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.45rem 0.65rem;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid rgba(7, 7, 7, 0.16);
+    font-family: var(--font-jost);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #262421;
+}
+
+.qik-qcard-opt.is-correct {
+    background: rgba(116, 176, 28, 0.16);
+    border-color: var(--dl-vitality);
+    font-weight: 700;
+    color: var(--dl-black);
+}
+
+.qik-qcard-opt-indicator {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    border: 2px solid #8a857c;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    color: #ffffff;
+}
+
+.qik-qcard-opt.is-correct .qik-qcard-opt-indicator {
+    border-color: var(--dl-vitality);
+    background: var(--dl-vitality);
+}
+
+.qik-qcard-opt-text {
+    word-break: break-word;
+}
+
+/* Tombol "+ Tambah Soal" Lebar di Bawah Daftar */
+.qik-qb-add-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 1.15rem;
+    padding: 0.85rem 1rem;
+    background: rgba(247, 233, 213, 0.85);
+    border: 2.5px dashed var(--dl-black);
+    color: var(--dl-black);
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.qik-qb-add-bar:hover {
+    background: var(--dl-ivory);
+    transform: translateY(-2px);
+}
+
+/* ---------- Sidebar Kanan (Room & AI) ---------- */
+.qik-qb-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.qik-side-card {
+    background: linear-gradient(145deg, #4A2A08 0%, #5E3A0F 100%);
+    color: var(--dl-ivory);
+    border: 2px solid var(--dl-black);
+    padding: 1.25rem;
+    box-shadow: 6px 7px 0 rgba(0, 0, 0, 0.28);
+}
+
+.qik-side-card-head {
+    margin-bottom: 0.85rem;
+}
+
+.qik-side-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--dl-orange);
+    color: var(--dl-ivory);
+    font-family: var(--font-valve-pulp);
+    font-weight: 800;
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    transform: rotate(-1.2deg);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.qik-side-badge--ai {
+    background: var(--dl-spirit);
+    color: var(--dl-black);
+}
+
+.qik-side-text {
+    font-family: var(--font-jost);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--dl-ivory);
+    margin-bottom: 0.95rem;
+}
+
+.qik-side-card .btn {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.qik-room-status-box {
+    text-align: center;
+    padding: 0.85rem;
+    margin-bottom: 0.95rem;
+    background: var(--dl-black);
+    border: 1.5px solid rgba(247, 233, 213, 0.25);
+}
+
+.qik-room-label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #cbbba3;
+}
+
+.qik-room-code {
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1.85rem;
+    letter-spacing: 0.18em;
+    color: var(--dl-york);
+    margin: 0.15rem 0;
+}
+
+.qik-room-state {
+    font-size: 0.82rem;
+    color: var(--dl-ivory);
+}
+
+.qik-ai-field {
+    margin-bottom: 0.85rem;
+}
+
+.qik-ai-field label {
+    display: block;
+    font-family: var(--font-jost);
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-bottom: 0.25rem;
+    color: var(--dl-ivory);
+}
+
+.qik-ai-field input {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 2px solid var(--dl-black);
+    border-radius: 0;
+    background: var(--dl-paper-w);
+    color: var(--dl-black);
+    font-family: var(--font-jost);
+    font-size: 0.95rem;
+}
+
+.qik-ai-field input:focus {
+    outline: 3px solid var(--dl-york);
+    outline-offset: 2px;
+}
+
+.qik-ai-field small {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: rgba(247, 233, 213, 0.78);
+}
+
+.qik-ai-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+/* =====================================================================
+   FLOATING MODAL EDITOR (Tampilan ala Panggung Soal play.css)
+   ===================================================================== */
+.qik-qmodal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(7, 7, 7, 0.8);
+    backdrop-filter: blur(4px);
+    overflow-y: auto;
+}
+
+.qik-qmodal-backdrop.is-open {
+    display: flex;
+    animation: qikModalFadeIn 0.2s ease both;
+}
+
+@keyframes qikModalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.qik-qmodal-dialog {
+    width: 100%;
+    max-width: 980px;
+    margin: auto;
+    border: 3px solid var(--dl-black);
+    box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    animation: qikModalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qikModalPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Header Gelap Modal */
+.qik-qmodal-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--dl-black);
+    color: var(--dl-ivory);
+    border-bottom: 2px solid rgba(247, 233, 213, 0.2);
+}
+
+.qik-qmodal-header-left,
+.qik-qmodal-header-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.qik-qmodal-close {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    background: #242424;
+    border: 1.5px solid rgba(247, 233, 213, 0.3);
+    color: var(--dl-ivory);
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.qik-qmodal-close:hover {
+    background: var(--dl-infernus);
+    border-color: var(--dl-infernus);
+    color: #ffffff;
+}
+
+.qik-qmodal-mode-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--dl-broadway);
+    color: var(--dl-black);
+    font-family: var(--font-valve-pulp);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    transform: rotate(-1.2deg);
+}
+
+.qik-qmodal-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.75rem;
+    background: #1c1c1c;
+    border: 1.5px solid rgba(247, 233, 213, 0.28);
+    color: var(--dl-ivory);
+    font-family: var(--font-jost);
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+.qik-qmodal-timer-pill input {
+    width: 62px;
+    padding: 0.15rem 0.35rem;
+    border: 1.5px solid var(--dl-york);
+    background: var(--dl-black);
+    color: var(--dl-york);
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.qik-qmodal-save-btn {
+    margin: 0 !important;
+    font-size: 1rem !important;
+}
+
+/* Stage Kertas Panggung Soal (Menyerupai .qik-play-stage di play.css) */
+.qik-qmodal-stage {
+    padding: 1.65rem 1.5rem 2rem;
+    background:
+        radial-gradient(circle at 14% 18%, rgba(255, 225, 77, 0.22), transparent 40%),
+        radial-gradient(circle at 86% 22%, rgba(221, 102, 56, 0.16), transparent 42%),
+        radial-gradient(rgba(7, 7, 7, 0.09) 1px, transparent 1px),
+        linear-gradient(165deg, #DEC08E 0%, #D4B47E 52%, #C9A268 100%);
+    background-size: auto, auto, 18px 18px, auto;
+}
+
+.qik-qmodal-errors {
+    margin-bottom: 1rem;
+    padding: 0.7rem 1rem;
+    background: var(--dl-infernus);
+    color: #ffffff;
+    border: 2px solid var(--dl-black);
+    font-family: var(--font-jost);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.qik-qmodal-errors ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+/* Kotak Pertanyaan Cokelat Gelap (Menyerupai .qik-question-card di play.css) */
+.qik-editor-question-card {
+    position: relative;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 225, 77, 0.14), transparent 62%),
+        #472506;
+    border: 2px solid rgba(247, 233, 213, 0.32);
+    padding: 1.35rem 1.35rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.25);
+}
+
+.qik-editor-question-badge {
+    display: inline-block;
+    background: var(--dl-broadway);
+    color: var(--dl-black);
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.65rem;
+    transform: rotate(-1.5deg);
+    margin-bottom: 0.65rem;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.qik-editor-question-input {
+    display: block;
+    width: 100%;
+    min-height: 104px;
+    padding: 0.65rem 0.75rem;
+    border: 2px dashed rgba(247, 233, 213, 0.35);
+    background: rgba(0, 0, 0, 0.22);
+    color: #ffffff;
+    font-family: var(--font-valve-oracle);
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    line-height: 1.35;
+    resize: vertical;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.qik-editor-question-input::placeholder {
+    color: rgba(247, 233, 213, 0.55);
+}
+
+.qik-editor-question-input:focus {
+    outline: none;
+    border-style: solid;
+    border-color: var(--dl-york);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.qik-editor-hint {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-jost);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--dl-black);
+}
+
+/* Grid 4 Kartu Opsi Warna-Warni (Menyerupai .qik-options-grid & .qik-option-card di play.css) */
+.qik-editor-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.15rem;
+}
+
+@media (max-width: 767.98px) {
+    .qik-editor-options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .qik-qmodal-stage {
+        padding: 1.15rem 1rem 1.45rem;
+    }
+}
+
+.qik-editor-option-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem 1rem;
+    border-radius: 12px;
+    background: var(--opt-bg, var(--dl-orange));
+    color: #ffffff;
+    transform: rotate(var(--opt-rot, 0deg));
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.qik-editor-option-card:focus-within {
+    transform: rotate(0deg) translateY(-2px);
+}
+
+.qik-editor-option-card.is-correct {
+    transform: rotate(0deg);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.32), inset 0 0 0 3.5px var(--dl-york);
+}
+
+.qik-editor-option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.qik-editor-option-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--dl-black);
+    color: var(--dl-york);
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 0.98rem;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.qik-editor-correct-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+    user-select: none;
+}
+
+.qik-editor-correct-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.qik-editor-correct-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(7, 7, 7, 0.42);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--font-jost);
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.qik-editor-correct-radio:checked + .qik-editor-correct-pill {
+    background: var(--dl-vitality);
+    border-color: var(--dl-york);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.qik-editor-option-input {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 2px solid rgba(7, 7, 7, 0.28);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--dl-black);
+    font-family: var(--font-jost);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.qik-editor-option-input::placeholder {
+    color: #6b655c;
+    font-weight: 500;
+}
+
+.qik-editor-option-input:focus {
+    outline: 3px solid var(--dl-york);
+    outline-offset: 2px;
+    background: #ffffff;
+}
