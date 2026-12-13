@@ -493,7 +493,7 @@ a {
     display: inline-grid;
     grid-template-columns: auto auto;
     align-items: center;
-    column-gap: 0.65rem;
+    column-gap: 0.7rem;
     padding: 0.25rem 0.45rem;
     transform: translateY(0.15rem);
 }
@@ -504,28 +504,42 @@ a {
     display: inline-grid;
     isolation: isolate;
     grid-row: 1;
-    filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .28));
+    filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.28));
 }
 
+.qik-btn-shape,
 .qik-paper-shape {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--dl-orange);   
+    grid-area: 1 / 1;
+    align-self: stretch;
+    justify-self: stretch;
+    min-width: 100%;
+    min-height: 100%;
+    background: var(--dl-orange);
+    transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
 .qik-btn-text {
     position: relative;
+    grid-area: 1 / 1;
     z-index: 1;
-    padding: 0.1rem 1.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 1.25rem;
     text-align: center;
     color: var(--dl-ivory);
-    font-family: var(--font-valve-pulp);
-    font-weight: 700;
-    font-size: 1.2rem;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.2;
     letter-spacing: 0.01em;
     text-decoration: none;
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+}
+
+.qik-btn-text:hover {
+    color: var(--dl-ivory);
 }
 
 .qik-btn-warp-left {
@@ -536,9 +550,8 @@ a {
     grid-column: 2;
 }
 
-.qik-btn-shape,
-.qik-btn-text {
-    grid-area: 1 / 1;
+.qik-btn-warp-right .qik-btn-shape {
+    background: var(--dl-weapon);
 }
 
 .qik-btn-warp-left .qik-btn-shape {
@@ -551,25 +564,23 @@ a {
 
 .qik-btn-warp-left:hover .qik-btn-shape,
 .qik-btn-warp-left:focus-within .qik-btn-shape {
-    transform: scale(1.1) rotate(-2.5deg);
+    transform: scale(1.06) rotate(-2deg);
 }
 
 .qik-btn-warp-right:hover .qik-btn-shape,
 .qik-btn-warp-right:focus-within .qik-btn-shape {
-    transform: scale(1.1) rotate(3deg); 
+    transform: scale(1.06) rotate(2.5deg);
 }
-    
+
 .qik-btn-warp:active .qik-btn-text,
-.qik-btn-warp:focus-visible .qik-link-text {
-    color: var(--dl-orange);
+.qik-btn-warp:focus-visible .qik-btn-text {
+    color: var(--dl-black);
+    text-shadow: none;
 }
 
 .qik-btn-warp:active .qik-btn-shape,
 .qik-btn-warp:focus-visible .qik-btn-shape {
-    background: var(--dl-ivory);
-    border-color: var(--dl-black);
-    background: var(--dl-ivory);
-    border-color: var(--dl-black);
+    background: var(--dl-york);
 }
 
 .qik-btn-text[aria-current="page"],
@@ -582,9 +593,11 @@ a {
     grid-area: 1 / 1 / 2 / 3;
     align-self: stretch;
     background: var(--dl-paper);
-    filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, .25));
-    transform: translate(8px, 0px) rotate(-1.7deg) scale(1.1, 1.4);
+    filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.25));
+    transform: rotate(-1.2deg) scale(1.03, 1.08);
+    pointer-events: none;
 }
+
 
 /* ---------- Hero ---------- */
 .qik-hero {
