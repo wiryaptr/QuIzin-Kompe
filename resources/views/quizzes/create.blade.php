@@ -7,43 +7,52 @@
 <link rel="stylesheet" href="{{ asset('css/quizzes.css') }}">
 
 <section class="qik-quizpage-wrapper">
-    <div class="qik-lobby-panel qik-lobby-panel--form">
-        <h1 class="qik-lobby-title">Buat kuis baru</h1>
-        <p class="qik-lobby-sub">Isi judul dan deskripsi singkat sebelum menambahkan soal.</p>
+    <div class="qik-create-wrap">
+        <div class="qik-stack qik-create-stack">
+            <span class="qik-stack-sheet qik-stack-sheet--back" aria-hidden="true"></span>
+            <span class="qik-stack-sheet qik-stack-sheet--front" aria-hidden="true"></span>
 
-        @if ($errors->any())
-            <ul class="qik-form-errors">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        @endif
+            <div class="qik-stack-face">
+                <div class="qik-stack-card qik-create-card">
+                    <h1 class="qik-form-title">Buat Kuis Baru</h1>
+                    <p class="qik-form-hint">Isi judul dan deskripsi kuis, lalu tambahkan soal setelah kuis dibuat.</p>
 
-        <form method="POST" action="{{ route('quizzes.store') }}">
-            @csrf
+                    @if ($errors->any())
+                        <ul class="qik-form-errors">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
 
-            <div class="qik-field">
-                <label for="quizTitle" class="qik-field-tag qik-field-tag--nama">Judul Kuis *</label>
-                <input type="text" id="quizTitle" name="title" class="qik-input" value="{{ old('title') }}"
-                    placeholder="Contoh: Kuis Jaringan Komputer Dasar" required autofocus>
+                    <form method="POST" action="{{ route('quizzes.store') }}">
+                        @csrf
+
+                        <div class="qik-field">
+                            <span class="qik-field-tag">Judul Kuis</span>
+                            <input type="text" name="title" class="qik-input"
+                                placeholder="Contoh: Kuis Sejarah Indonesia"
+                                value="{{ old('title') }}" required>
+                        </div>
+
+                        <div class="qik-field">
+                            <span class="qik-field-tag qik-field-tag--desc">Deskripsi</span>
+                            <textarea name="description" class="qik-textarea"
+                                placeholder="Deskripsi singkat tentang kuis ini (opsional)">{{ old('description') }}</textarea>
+                        </div>
+
+                        <div class="qik-create-actions">
+                            <a href="{{ route('quizzes.index') }}" class="qik-cancel-link">Batal</a>
+                            <button type="submit" class="btn">Simpan &amp; Lanjut Buat Soal</button>
+                        </div>
+                    </form>
+                </div>
             </div>
-
-            <div class="qik-field mt-4">
-                <label for="quizDescription" class="qik-field-tag qik-field-tag--desc">Deskripsi (Opsional)</label>
-                <textarea id="quizDescription" name="description" class="qik-textarea"
-                    placeholder="Tambahkan catatan atau topik singkat mengenai kuis ini...">{{ old('description') }}</textarea>
-            </div>
-
-            <div class="qik-create-actions">
-                <a href="{{ route('quizzes.index') }}" class="qik-cancel-link">&larr; Batal &amp; kembali</a>
-                <button type="submit" class="btn">Simpan &amp; lanjut &rarr;</button>
-            </div>
-        </form>
+        </div>
     </div>
 </section>
 
 </main>
 @include('partials.footer')
 </body>
-
 </html>

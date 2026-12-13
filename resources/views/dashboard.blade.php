@@ -27,9 +27,9 @@ $totalAll = method_exists($quizzes, 'total') ? $quizzes->total() : $totalShown;
                 <span class="qik-paper-shape-back" aria-hidden="true"></span>
                 <span class="qik-paper-shape" aria-hidden="true"></span>
                 <p class="qik-dash-greeting">
-                    Halo, <strong>{{ auth()->user()->name }}</strong>
+                    Halo, <strong>{{ Str::limit(auth()->user()->name, 20) }}</strong>
                     @if(request('q'))
-                    — Hasil pencarian: <em>"{{ request('q') }}"</em>
+                        — Hasil pencarian: <em class="qik-search-query" title="{{ request('q') }}">"{{ Str::limit(request('q'), 25) }}"</em>
                     @endif
                 </p>
             </div>

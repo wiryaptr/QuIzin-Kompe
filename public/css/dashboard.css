@@ -31,9 +31,9 @@
     display: inline-block;
     isolation: isolate;
     width: fit-content;
-    max-width: 100%;
+    max-width: min(100%, 620px);
     padding: 0.45rem 1.25rem;
-    transform: rotate(-1.4deg);
+    transform: rotate(-0.6deg);
     filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.35));
 }
 
@@ -84,6 +84,9 @@
 }
 
 .qik-dash-greeting {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     position: relative;
     z-index: 1;
     margin: 0;
@@ -110,6 +113,24 @@
     color: var(--dl-ivory);
 }
 
+.qik-search-query {
+    display: inline-block;
+    max-width: 24ch;
+    vertical-align: bottom;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 575.98px) {
+    .qik-dash-greeting {
+        font-size: 1rem;
+    }
+
+    .qik-search-query {
+        max-width: 14ch;
+    }
+}
 /* ---------- Tumpukan Baris Kertas (Saling Overlap) ---------- */
 .qik-paper-stack {
     display: flex;

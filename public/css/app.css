@@ -39,6 +39,71 @@
     --bg-gray: #1e1e1e;
     --qik-coral: var(--dl-orange);
 
+    /* ---------- Font Faces (WOFF2) ---------- */
+@font-face {
+    font-family: 'Jost';
+    src: url('../assets/fonts/Jost/Jost-400-Book.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Jost';
+    src: url('../assets/fonts/Jost/Jost-400-BookItalic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Jost';
+    src: url('../assets/fonts/Jost/Jost-500-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Jost';
+    src: url('../assets/fonts/Jost/Jost-700-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Valve Oracle';
+    src: url('../assets/fonts/VALVEPOracle/VALVEOracle-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Valve Oracle';
+    src: url('../assets/fonts/VALVEPOracle/VALVEOracle-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Valve Oracle';
+    src: url('../assets/fonts/VALVEPOracle/VALVEOracle-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Valve Pulp';
+    src: url('../assets/fonts/VALVEPulp/VALVEPulp-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
     --font-jost: 'Jost', "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-valve-oracle: 'Valve Oracle', 'Bricolage Grotesque', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-valve-pulp: 'Valve Pulp', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -767,7 +832,7 @@ a {
     border-radius: 0;
     background: var(--dl-paper-w);
     color: var(--dl-black);
-    font-family: var(--font-valve-pulp);
+    font-family: var(--font-jost);
     font-size: 1.2rem;
 }
 
