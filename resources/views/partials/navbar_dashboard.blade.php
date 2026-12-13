@@ -30,9 +30,10 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/navbar_dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar_dashboard.css') }}">
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         const drawer = document.getElementById('qikProfileDrawer');
@@ -52,6 +53,16 @@
                 }
             });
         }
+
+        // Fallback jika Bootstrap JS gagal dimuat (offline/blocked)
+        const navToggler = document.querySelector('[data-bs-target="#dashboardNav"]');
+        const navCollapse = document.getElementById('dashboardNav');
+        if (navToggler && navCollapse && typeof window.bootstrap === 'undefined') {
+            navToggler.addEventListener('click', function () {
+                const expanded = navCollapse.classList.toggle('show');
+                navToggler.setAttribute('aria-expanded', expanded);
+            });
+        }
     });
     </script>
 </head>
@@ -68,7 +79,7 @@
             </span>
         </a>
 
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler qik-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -80,22 +91,23 @@
                         <span class="qik-link-shape"></span>
                         <a class="qik-link-text"{!! aria_current('create-quiz', $activeNav) !!} href="{{ url('/quizzes/create') }}">Bikin Quizz</a>
                     </span>
-                </li>   
+                </li>
                 <li class="nav-item">
-                    <span class="qik-paper-link qik-paper-link--vitality">
+                    <span class="qik-paper-link qik-paper-link--vitality{{ nav_active('input-roomcode', $activeNav) }}">
                         <span class="qik-link-shape"></span>
                         <a class="qik-link-text"{!! aria_current('input-roomcode', $activeNav) !!} href="{{ url('/rooms/join-code') }}">Join Room</a>
                     </span>
                 </li>
             </ul>
-            {{-- ZONA TENGAH: Search Quizz & Input Coderoom --}}
+
+            {{-- ZONA TENGAH: Search Quizz --}}
             <form action="{{ url('/dashboard') }}" method="GET" class="qik-search-box">
-                <input 
-                    type="text" 
-                    name="q" 
-                    value="{{ request('q') }}" 
-                    class="qik-search-input" 
-                    placeholder="Search..." 
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ request('q') }}"
+                    class="qik-search-input"
+                    placeholder="Search..."
                     aria-label="Search quizz"
                 >
                 <button type="submit" class="qik-search-btn" title="Cari">
@@ -109,11 +121,9 @@
 {{-- FLOATING SLIDE-OUT PROFILE DRAWER --}}
 @auth
 <aside class="qik-profile-drawer" id="qikProfileDrawer" aria-label="Menu Profil">
-
-    {{-- Panel Kertas yang Meluncur Keluar --}}
     <div class="qik-profile-panel">
         <span class="qik-profile-sheet-back" aria-hidden="true"></span>
-        
+
         <button type="button" class="qik-profile-tab" id="qikProfileToggle" aria-expanded="false" title="Profil Akun">
             <span class="qik-profile-tab-circle">
                 <i class="fa-solid fa-user"></i>
@@ -122,25 +132,19 @@
 
         <div class="qik-profile-card">
             <div class="qik-profile-meta">
-            
-            <div class="qik-profile-meta">
                 <div class="qik-profile-name" title="{{ auth()->user()->name }}">
-                    {{ Str::limit(auth()->user()->name), 16 }}
+                    {{ Str::limit(auth()->user()->name, 16) }}
                 </div>
                 <div class="qik-profile-username">
-                    {{ Str::limit(auth()->user()->email ?? Str::slug(auth()->user()->email, ''), 18) }}
+                    {{ Str::limit(auth()->user()->email, 18) }}
                 </div>
-            </div>
             </div>
 
             <hr class="qik-profile-divider">
 
             <nav class="qik-profile-menu">
-                <a {!! aria_current('quizzes', $activeNav) !!} href="{{ url('/quizzes') }}" class="qik-profile-link">Quizzku</a>
-            </nav>
-
-            <nav class="qik-profile-menu">
-                <a href="{{ url('/reports') }}" class="qik-profile-link">Riwayat & Skor</a>
+                <a{!! aria_current('quizzes', $activeNav) !!} href="{{ url('/quizzes') }}" class="qik-profile-link">Quizzku</a>
+                <a{!! aria_current('reports', $activeNav) !!} href="{{ url('/reports') }}" class="qik-profile-link">Riwayat & Skor</a>
             </nav>
 
             <hr class="qik-profile-divider">
