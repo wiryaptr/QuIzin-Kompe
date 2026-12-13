@@ -60,8 +60,27 @@
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
     padding: 0 0.5rem;
+}
+
+.qik-topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.qik-count-pill {
+    font-family: var(--font-valve-oracle);
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: var(--dl-black, #070707);
+    color: var(--dl-york, #FFE14D);
+    padding: 0.32rem 0.85rem;
+    border: 1.5px solid rgba(247, 233, 213, 0.25);
+    transform: rotate(1deg);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
 }
 
 .qik-dash-greeting {
@@ -80,7 +99,7 @@
     font-size: 0.9rem;
     background: var(--dl-orange);
     color: var(--dl-ivory);
-    padding: 0.25rem 0.75rem;
+    padding: 0.28rem 0.8rem;
     text-decoration: none;
     transform: rotate(-1.5deg);
     box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
@@ -107,7 +126,6 @@
     padding: 2.4rem 2.75rem 3.35rem;
 }
 
-/* Menarik baris ke-2 dst ke atas sejauh 38px agar kertas bertumpuk tanpa celah cokelat */
 .qik-paper-row + .qik-paper-row {
     margin-top: -38px;
 }
@@ -117,6 +135,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.75rem;
+    align-items: stretch;
 }
 
 @media (max-width: 1199.98px) {
@@ -154,12 +173,17 @@
     flex-direction: column;
     text-decoration: none;
     color: inherit;
+    outline: none !important;
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .qik-quiz-card:hover {
     transform: translateY(-6px);
     z-index: 15;
+}
+
+.qik-quiz-card:focus-visible .qik-quiz-footer {
+    box-shadow: 0 0 0 3px var(--dl-orange), 0 6px 12px rgba(0, 0, 0, 0.28);
 }
 
 .qik-quiz-top-wrap {
@@ -182,11 +206,13 @@
     position: relative;
     min-height: 154px;
     background: var(--card-bg);
-    padding: 1.35rem 1.25rem 1.65rem;
+    padding: 1.15rem 1.2rem 1.55rem;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
     transform: rotate(var(--card-rot));
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     transition: transform 0.2s ease;
 }
 
@@ -195,11 +221,22 @@
     transform: rotate(0deg) scale(1.02);
 }
 
+.qik-quiz-tag {
+    align-self: flex-start;
+    background: rgba(7, 7, 7, 0.14);
+    color: var(--dl-black, #070707);
+    font-family: var(--font-valve-oracle);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 0.12rem 0.48rem;
+}
+
 .qik-quiz-title {
     margin: 0;
     font-family: var(--font-valve-oracle);
     font-weight: 800;
-    font-size: 1.35rem;
+    font-size: 1.32rem;
     line-height: 1.22;
     color: var(--dl-black, #070707);
     display: -webkit-box;
@@ -219,6 +256,7 @@
     padding: 0.85rem 1rem 0.9rem;
     font-family: var(--font-jost);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.24);
+    transition: box-shadow 0.2s ease;
 }
 
 .qik-quiz-meta-row {
@@ -229,7 +267,21 @@
     font-size: 0.78rem;
     font-weight: 500;
     color: #E2E2E2;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.42rem;
+}
+
+.qik-quiz-soal-badge {
+    background: rgba(255, 225, 77, 0.16);
+    color: var(--dl-york, #FFE14D);
+    font-weight: 700;
+    padding: 0.08rem 0.45rem;
+}
+
+.qik-quiz-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
 }
 
 .qik-quiz-author {
@@ -238,6 +290,76 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.qik-quiz-open-hint {
+    flex: 0 0 auto;
+    font-family: var(--font-valve-oracle);
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--dl-orange, #DD6638);
+    transition: transform 0.16s ease;
+}
+
+.qik-quiz-card:hover .qik-quiz-open-hint {
+    transform: translateX(3px);
+}
+
+/* ---------- Kartu Tambah Kuis Baru (Slot Pengisi Baris) ---------- */
+.qik-quiz-card--create {
+    min-height: 215px;
+    padding: 6px;
+}
+
+.qik-create-slot-inner {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.35rem;
+    padding: 1.25rem 1rem;
+    border: 2.5px dashed rgba(7, 7, 7, 0.32);
+    background: rgba(7, 7, 7, 0.04);
+    color: var(--dl-black, #070707);
+    transform: rotate(0.7deg);
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.qik-quiz-card--create:hover .qik-create-slot-inner {
+    background: rgba(221, 102, 56, 0.14);
+    border-color: var(--dl-orange, #DD6638);
+    transform: rotate(0deg);
+}
+
+.qik-create-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: var(--dl-orange, #DD6638);
+    color: var(--dl-ivory, #F7E9D5);
+    font-family: var(--font-valve-oracle);
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+    margin-bottom: 0.15rem;
+}
+
+.qik-create-label {
+    font-family: var(--font-valve-oracle);
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.qik-create-sub {
+    font-family: var(--font-jost);
+    font-size: 0.78rem;
+    color: rgba(7, 7, 7, 0.68);
 }
 
 /* ---------- Empty State ---------- */
@@ -269,7 +391,6 @@
     border: 2px solid rgba(247, 233, 213, 0.25);
 }
 
-/* Rapikan layout internal pagination::bootstrap-5 */
 .qik-dash-pagination nav > div {
     width: 100%;
 }
@@ -375,7 +496,6 @@
     animation: qikCardSlapIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0s) both;
 }
 
-/* Hormati preferensi aksesibilitas reduced-motion */
 @media (prefers-reduced-motion: reduce) {
     .qik-anim-fade,
     .qik-anim-row,
@@ -384,4 +504,17 @@
         transform: none !important;
         animation: none !important;
     }
+}
+
+.qik-public-tag {
+    font-family: var(--font-valve-oracle);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: var(--dl-orange, #DD6638);
+    color: var(--dl-ivory, #F7E9D5);
+    padding: 0.3rem 0.72rem;
+    border: 1.5px solid var(--dl-black, #070707);
+    transform: rotate(-1.2deg);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
 }

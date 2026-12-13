@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\ParticipantController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\QuizAIGenerateController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -78,3 +80,12 @@ Route::get('/rooms/join-code', function () {
 })->name('rooms.join-code');
 
 Route::post('/rooms/{code}/leave', [RoomController::class, 'leave'])->name('rooms.leave');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/reports', [LeaderboardController::class, 'historyPage'])->name('reports.index');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
