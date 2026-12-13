@@ -581,6 +581,8 @@ a {
     min-height: 100%;
     background: var(--dl-orange);
     transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
 .qik-btn-shape {
     content: "";
     position: absolute;
