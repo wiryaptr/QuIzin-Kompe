@@ -52,7 +52,6 @@
         </div>
     </div>
 </section>
-
 </main>
 @include('partials.footer')
 </body>

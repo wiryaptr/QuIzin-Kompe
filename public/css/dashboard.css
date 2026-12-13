@@ -539,3 +539,20 @@
     transform: rotate(-1.2deg);
     box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
 }
+
+.qik-btn-vitality {
+    --btn-bg: var(--dl-vitality);
+    --btn-fg: #ffffff;
+    --btn-hover-bg: var(--dl-black);
+    --btn-hover-fg: var(--dl-vitality);
+}
+
+/* Opsional: kustomisasi gerak/bayangan saat hover */
+.qik-btn-vitality:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(4px 7px 0 rgba(0, 0, 0, 0.35));
+}
+
+.qik-btn-vitality:hover::after {
+    transform: scale(1.05) rotate(1.5deg);
+}

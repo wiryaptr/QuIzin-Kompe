@@ -120,7 +120,7 @@
                     <p class="mb-3">Kamu belum menyelesaikan atau bergabung di sesi kuis mana pun.</p>
                     <div class="d-flex flex-wrap justify-content-center gap-2">
                         <a href="{{ url('/dashboard') }}" class="btn">Jelajahi Kuis Publik</a>
-                        <a href="{{ url('/rooms/join') }}" class="btn" style="--btn-bg: var(--dl-vitality); --btn-fg: #fff;">Join Room</a>
+                        <a href="{{ url('/rooms/join') }}" class="btn" style="--btn-bg: var(--dl-vitality); --btn-fg: #fff; --btn-hover-bg: var(--dl-ivory); --btn-hover-fg: var(--dl-vitality);">Join Room</a>
                     </div>
                 </div>
             </div>

@@ -77,30 +77,31 @@ $activeNav = $activeNav ?? '';
                         </span>
                     </li>
                 </ul>
-                <div class="qik-navbar-actions d-flex align-items-center gap-2">
-                    @auth
-                    <span class="qik-btn-warp qik-btn-warp-left">
-                        <span class="qik-btn-shape"></span>
-                        <a class="qik-btn-text" href="{{ url('/dashboard') }}">Dashboard</a>
-                    </span>
-                    <span class="qik-btn-warp qik-btn-warp-right">
-                        <span class="qik-btn-shape"></span>
-                        <form method="POST" action="{{ route('logout') }}" class="m-0 p-0 d-inline">
-                            @csrf
-                            <button type="submit" class="qik-btn-text border-0 bg-transparent">Keluar</button>
-                        </form>
-                    </span>
-                    @else
-                    <span class="qik-btn-warp qik-btn-warp-left qik-auth-chip qik-auth-chip--login">
-                        <span class="qik-btn-shape"></span>
-                        <a class="qik-btn-text" {!! aria_current('login', $activeNav) !!} href="{{ url('/login') }}">Masuk</a>
-                    </span>
-                    <span class="qik-btn-warp qik-btn-warp-right qik-auth-chip qik-auth-chip--register">
-                        <span class="qik-btn-shape"></span>
-                        <a class="qik-btn-text" {!! aria_current('register', $activeNav) !!} href="{{ url('/register') }}">Daftar</a>
-                    </span>
-                    @endauth
-                </div>
+                <div class="qik-navbar-actions">
+            <span class="qik-actions-sheet" aria-hidden="true"></span>
+            @auth
+                <span class="qik-btn-warp qik-btn-warp-left">
+                    <span class="qik-btn-shape"></span>
+                    <a class="qik-btn-text" href="{{ url('/dashboard') }}">Dashboard</a>
+                </span>
+                <span class="qik-btn-warp qik-btn-warp-right">
+                    <span class="qik-btn-shape"></span>
+                    <form method="POST" action="{{ route('logout') }}" class="m-0 p-0 d-inline">
+                        @csrf
+                        <button type="submit" class="qik-btn-text border-0 bg-transparent">Keluar</button>
+                    </form>
+                </span>
+            @else
+                <span class="qik-btn-warp qik-btn-warp-left">
+                    <span class="qik-btn-shape"></span>
+                    <a class="qik-btn-text"{!! aria_current('login', $activeNav) !!} href="{{ url('/login') }}">Masuk</a>
+                </span>
+                <span class="qik-btn-warp qik-btn-warp-right">
+                    <span class="qik-btn-shape"></span>
+                    <a class="qik-btn-text"{!! aria_current('register', $activeNav) !!} href="{{ url('/register') }}">Daftar</a>
+                </span>
+            @endauth
+        </div>
 
             </div>
         </div>
