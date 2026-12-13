@@ -1,0 +1,549 @@
+/* quizzes.css — styling halaman Quizzku (/quizzes) & Buat Kuis (/quizzes/create) */
+
+/* ---------- Wrapper Utama (Cokelat Halftone) ---------- */
+.qik-quizpage-wrapper {
+    position: relative;
+    min-height: calc(100vh - 82px);
+    background-color: #E2C380;
+    background-image:
+        radial-gradient(rgba(107, 60, 7, 0.18) 1.2px, transparent 1.4px),
+        linear-gradient(160deg, #E6CA88 0%, #D9AE72 100%);
+    background-size: 14px 14px, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    padding: 2.5rem 1rem 5rem;
+}
+
+/* ---------- Gaya lobby: panel, judul, chip ---------- */
+.qik-lobby-panel {
+    max-width: 1180px;
+    margin: 0 auto 2.25rem;
+    padding: 2rem 2rem 2.25rem;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #4A2A08 0%, #5E3A0F 100%);
+    box-shadow: 8px 8px 0 rgba(107, 60, 7, 0.35);
+}
+
+.qik-lobby-title {
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.qik-lobby-name {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.8rem;
+    background: #0B0B0B;
+    color: var(--dl-york, #FFE14D);
+    transform: rotate(-1.5deg);
+}
+
+.qik-lobby-sub {
+    margin: 0.75rem 0 1.25rem;
+    font-family: var(--font-jost);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #F7E9D5;
+}
+
+.qik-lobby-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.qik-chip {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    background: #0B0B0B;
+    color: #fff;
+    font-family: var(--font-valve-pulp);
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease;
+}
+
+.qik-chip:hover {
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+.qik-chip--action {
+    background: var(--dl-york, #FFE14D);
+    color: #0B0B0B;
+}
+
+.qik-chip--action:hover {
+    color: #0B0B0B;
+}
+
+/* Form buat kuis di dalam panel */
+.qik-lobby-panel--form {
+    max-width: 760px;
+    text-align: left;
+}
+
+.qik-lobby-panel--form .qik-lobby-title,
+.qik-lobby-panel--form .qik-lobby-sub {
+    text-align: center;
+}
+
+.qik-lobby-panel--form .qik-cancel-link {
+    color: var(--dl-york, #FFE14D);
+}
+
+/* Daftar kuis di atas latar krem: tanpa kertas baris */
+.qik-paper-row {
+    background-image: none;
+    padding: 0;
+}
+
+.qik-paper-row + .qik-paper-row {
+    margin-top: 2.25rem;
+}
+
+.qik-quizpage-container {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* ---------- Header Bar Halaman Quizzku ---------- */
+.qik-quizpage-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
+}
+
+.qik-title-badge {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    width: fit-content;
+    padding: 0.5rem 1.4rem;
+    transform: rotate(-1.4deg);
+    filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.35));
+}
+
+.qik-title-badge-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--dl-orange);
+}
+
+.qik-title-badge h1 {
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1.65rem;
+    line-height: 1.1;
+    color: var(--dl-ivory, #F7E9D5);
+}
+
+.qik-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.qik-header-actions .btn {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.qik-btn-secondary-paper {
+    --btn-bg: var(--dl-black);
+    --btn-fg: var(--dl-ivory);
+    --btn-hover-bg: var(--dl-ivory);
+    --btn-hover-fg: var(--dl-black);
+}
+
+/* ---------- Alert Flash Success ---------- */
+.qik-alert-paper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--dl-vitality, #74B01C);
+    color: var(--dl-ivory);
+    font-family: var(--font-jost);
+    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--dl-black);
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.3);
+    transform: rotate(-0.4deg);
+}
+
+/* ---------- Tumpukan Baris Kertas & Grid Kartu (Quizzku) ---------- */
+.qik-paper-stack {
+    display: flex;
+    flex-direction: column;
+}
+
+.qik-paper-row {
+    position: relative;
+    background-color: transparent;
+    background-image: url('../assets/img/baris-kertas.png');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 100%;
+    padding: 2.4rem 2.75rem 3.35rem;
+}
+
+.qik-paper-row + .qik-paper-row {
+    margin-top: -38px;
+}
+
+.qik-quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+}
+
+@media (max-width: 1199.98px) {
+    .qik-paper-row {
+        padding: 2.15rem 2rem 3rem;
+    }
+    .qik-quiz-grid {
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .qik-paper-row {
+        padding: 2rem 1.5rem 2.85rem;
+    }
+    .qik-paper-row + .qik-paper-row {
+        margin-top: -28px;
+    }
+    .qik-quiz-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .qik-quiz-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Kartu Kuis Milik User + Toolbar Aksi ---------- */
+.qik-myquiz-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qik-myquiz-card:hover {
+    transform: translateY(-6px);
+    z-index: 15;
+}
+
+.qik-myquiz-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.qik-quiz-top-wrap {
+    position: relative;
+    isolation: isolate;
+    padding: 0 6px;
+    z-index: 1;
+}
+
+.qik-quiz-sheet-back {
+    position: absolute;
+    inset: 4px 2px -4px 2px;
+    background: var(--card-back);
+    transform: rotate(var(--back-rot));
+    z-index: -1;
+    transition: transform 0.2s ease;
+}
+
+.qik-quiz-sheet-front {
+    position: relative;
+    min-height: 148px;
+    background: var(--card-bg);
+    padding: 1.3rem 1.25rem 1.6rem;
+    display: flex;
+    align-items: center;
+    transform: rotate(var(--card-rot));
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease;
+}
+
+.qik-myquiz-card:hover .qik-quiz-sheet-front,
+.qik-myquiz-card:hover .qik-quiz-sheet-back {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.qik-quiz-title {
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1.32rem;
+    line-height: 1.22;
+    color: var(--dl-black, #070707);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.qik-quiz-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: -8px;
+    background: #0B0B0B;
+    color: #F3F3F3;
+    padding: 0.85rem 0.95rem 0.85rem;
+    font-family: var(--font-jost);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.24);
+}
+
+.qik-quiz-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #D6D6D6;
+    margin-bottom: 0.65rem;
+}
+
+/* Tombol Aksi CRUD di Bawah Kartu */
+.qik-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.qik-action-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.22rem 0.52rem;
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 0.74rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.qik-action-chip:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.qik-action-chip--edit {
+    background: var(--dl-york, #FFE14D);
+    color: var(--dl-black);
+}
+
+.qik-action-chip--stats {
+    background: var(--dl-broadway, #60CDE3);
+    color: var(--dl-black);
+}
+
+.qik-action-chip--delete {
+    background: var(--dl-infernus, #FF472E);
+    color: #fff;
+    margin-left: auto;
+}
+
+/* ---------- Empty State ---------- */
+.qik-dash-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--dl-black);
+}
+
+.qik-dash-empty h3 {
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Pagination Bootstrap 5 ---------- */
+.qik-dash-pagination {
+    margin-top: 2rem;
+}
+
+.qik-dash-pagination nav {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(11, 11, 11, 0.72);
+    padding: 0.85rem 1.35rem;
+    border: 2px solid rgba(247, 233, 213, 0.25);
+}
+
+.qik-dash-pagination nav > div {
+    width: 100%;
+}
+
+.qik-dash-pagination nav p,
+.qik-dash-pagination nav .small,
+.qik-dash-pagination .text-muted {
+    color: var(--dl-ivory, #F7E9D5) !important;
+    font-family: var(--font-jost);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.qik-dash-pagination .pagination {
+    margin-bottom: 0;
+    gap: 0.4rem;
+}
+
+.qik-dash-pagination .page-link {
+    border-radius: 0 !important;
+    border: 2px solid var(--dl-black);
+    background: var(--dl-ivory);
+    color: var(--dl-black);
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.42rem 0.85rem;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.qik-dash-pagination .page-link:hover,
+.qik-dash-pagination .page-item.active .page-link {
+    background: var(--dl-orange);
+    color: var(--dl-ivory);
+    border-color: var(--dl-black);
+}
+
+/* ---------- Halaman Create Quiz (Tumpukan Kertas Form) ---------- */
+.qik-create-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.qik-create-stack {
+    margin-top: 0.5rem;
+    padding: 2.25rem 1.75rem;
+}
+
+.qik-create-card {
+    padding: 2.5rem 2.5rem 2.75rem;
+    transform: rotate(0.8deg);
+}
+
+.qik-textarea {
+    display: block;
+    width: 100%;
+    min-height: 135px;
+    padding: 1.15rem 1rem 0.9rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--dl-paper-w);
+    color: var(--dl-black);
+    font-family: var(--font-jost);
+    font-size: 1.05rem;
+    resize: vertical;
+}
+
+.qik-textarea:focus {
+    outline: 3px solid var(--dl-york);
+    outline-offset: 3px;
+}
+
+.qik-field-tag--desc {
+    --tag-bg: var(--dl-abram);
+    --tag-rot: 2.2deg;
+}
+
+.qik-create-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.25rem;
+}
+
+.qik-create-actions .btn {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.qik-cancel-link {
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--dl-ivory);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.qik-cancel-link:hover {
+    color: var(--dl-york);
+}
+
+@media (max-width: 575.98px) {
+    .qik-create-stack {
+        padding: 1.25rem 0.5rem;
+    }
+    .qik-create-card {
+        padding: 2rem 1.25rem 2.25rem;
+    }
+}
+
+/* ---------- Animasi Masuk ---------- */
+@keyframes qikPaperSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes qikCardSlapIn {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.qik-anim-row {
+    animation: qikPaperSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--row-delay, 0s) both;
+}
+
+.qik-anim-card {
+    animation: qikCardSlapIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0s) both;
+}
