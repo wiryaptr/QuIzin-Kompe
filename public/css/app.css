@@ -507,7 +507,7 @@ a {
     filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, .28));
 }
 
-.qik-btn-shape {
+.qik-paper-shape {
     content: "";
     position: absolute;
     inset: 0;

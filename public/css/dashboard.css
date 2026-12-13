@@ -1,0 +1,387 @@
+/* dashboard.css — tampilan tumpukan baris kertas, kartu kuis, pagination & animasi masuk */
+
+/* ---------- Latar Belakang Cokelat & Halftone ---------- */
+.qik-dash-wrapper {
+    position: relative;
+    min-height: calc(100vh - 82px);
+    background-color: #6B3C07;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(107, 60, 7, 0.15) 0%,
+            rgba(107, 60, 7, 0.72) 38%,
+            rgba(107, 60, 7, 0.96) 62%,
+            #6B3C07 100%
+        ),
+        url('../assets/img/hero-building-halftone.png');
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: 100% 100%, 62% auto;
+    padding: 2.5rem 1rem 5rem;
+}
+
+.qik-dash-container {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* ---------- Baris Info Sapaan & Reset Pencarian ---------- */
+.qik-greeting-badge {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.45rem 1.25rem;
+    transform: rotate(-1.4deg);
+    filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.35));
+}
+
+.qik-paper-shape {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--dl-orange);
+}
+
+.qik-paper-shape-back {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--dl-paper);
+    transform: rotate(1.7deg) scale(1.02);
+}
+
+.qik-dash-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+    padding: 0 0.5rem;
+}
+
+.qik-dash-greeting {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: var(--dl-ivory, #F7E9D5);
+}
+
+.qik-dash-reset {
+    font-family: var(--font-valve-pulp);
+    font-size: 0.9rem;
+    background: var(--dl-orange);
+    color: var(--dl-ivory);
+    padding: 0.25rem 0.75rem;
+    text-decoration: none;
+    transform: rotate(-1.5deg);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.qik-dash-reset:hover {
+    background: var(--dl-black);
+    color: var(--dl-ivory);
+}
+
+/* ---------- Tumpukan Baris Kertas (Saling Overlap) ---------- */
+.qik-paper-stack {
+    display: flex;
+    flex-direction: column;
+}
+
+.qik-paper-row {
+    position: relative;
+    background-color: transparent;
+    background-image: url('../assets/img/baris-kertas.png');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 100%;
+    padding: 2.4rem 2.75rem 3.35rem;
+}
+
+/* Menarik baris ke-2 dst ke atas sejauh 38px agar kertas bertumpuk tanpa celah cokelat */
+.qik-paper-row + .qik-paper-row {
+    margin-top: -38px;
+}
+
+/* ---------- Grid Kartu Kuis (4 Kolom Desktop) ---------- */
+.qik-quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+}
+
+@media (max-width: 1199.98px) {
+    .qik-paper-row {
+        padding: 2.15rem 2rem 3rem;
+    }
+    .qik-quiz-grid {
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .qik-paper-row {
+        padding: 2rem 1.5rem 2.85rem;
+    }
+    .qik-paper-row + .qik-paper-row {
+        margin-top: -28px;
+    }
+    .qik-quiz-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .qik-quiz-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Komponen Kartu Kuis (Paper Cutout + Kotak Hitam) ---------- */
+.qik-quiz-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qik-quiz-card:hover {
+    transform: translateY(-6px);
+    z-index: 15;
+}
+
+.qik-quiz-top-wrap {
+    position: relative;
+    isolation: isolate;
+    padding: 0 6px;
+    z-index: 1;
+}
+
+.qik-quiz-sheet-back {
+    position: absolute;
+    inset: 4px 2px -4px 2px;
+    background: var(--card-back);
+    transform: rotate(var(--back-rot));
+    z-index: -1;
+    transition: transform 0.2s ease;
+}
+
+.qik-quiz-sheet-front {
+    position: relative;
+    min-height: 154px;
+    background: var(--card-bg);
+    padding: 1.35rem 1.25rem 1.65rem;
+    display: flex;
+    align-items: center;
+    transform: rotate(var(--card-rot));
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease;
+}
+
+.qik-quiz-card:hover .qik-quiz-sheet-front,
+.qik-quiz-card:hover .qik-quiz-sheet-back {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.qik-quiz-title {
+    margin: 0;
+    font-family: var(--font-valve-oracle);
+    font-weight: 800;
+    font-size: 1.35rem;
+    line-height: 1.22;
+    color: var(--dl-black, #070707);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+/* ---------- Bagian Bawah Kartu (Footer Hitam Solid) ---------- */
+.qik-quiz-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: -8px;
+    background: #0B0B0B;
+    color: #F3F3F3;
+    padding: 0.85rem 1rem 0.9rem;
+    font-family: var(--font-jost);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.24);
+}
+
+.qik-quiz-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #E2E2E2;
+    margin-bottom: 0.3rem;
+}
+
+.qik-quiz-author {
+    font-size: 0.76rem;
+    color: #BDBDBD;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Empty State ---------- */
+.qik-dash-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--dl-black);
+}
+
+.qik-dash-empty h3 {
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Styling Pagination Bootstrap 5 ---------- */
+.qik-dash-pagination {
+    margin-top: 2rem;
+}
+
+.qik-dash-pagination nav {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(11, 11, 11, 0.72);
+    padding: 0.85rem 1.35rem;
+    border: 2px solid rgba(247, 233, 213, 0.25);
+}
+
+/* Rapikan layout internal pagination::bootstrap-5 */
+.qik-dash-pagination nav > div {
+    width: 100%;
+}
+
+.qik-dash-pagination nav p,
+.qik-dash-pagination nav .small,
+.qik-dash-pagination .text-muted {
+    color: var(--dl-ivory, #F7E9D5) !important;
+    font-family: var(--font-jost);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.qik-dash-pagination .pagination {
+    margin-bottom: 0;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.qik-dash-pagination .page-link {
+    border-radius: 0 !important;
+    border: 2px solid var(--dl-black);
+    background: var(--dl-ivory);
+    color: var(--dl-black);
+    font-family: var(--font-valve-pulp);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    padding: 0.42rem 0.85rem;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.qik-dash-pagination .page-link:hover {
+    background: var(--dl-orange);
+    color: var(--dl-ivory);
+    border-color: var(--dl-black);
+    transform: translateY(-2px);
+}
+
+.qik-dash-pagination .page-item.active .page-link {
+    background: var(--dl-orange);
+    color: var(--dl-ivory);
+    border-color: var(--dl-black);
+    box-shadow: 2px 3px 0 var(--dl-black);
+}
+
+.qik-dash-pagination .page-item.disabled .page-link {
+    background: #8c8478;
+    color: #3d3934;
+    border-color: #2b2824;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+/* ---------- Animasi Masuk (Staggered Entrance) ---------- */
+@keyframes qikDashFade {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes qikPaperSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes qikCardSlapIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.94);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.01);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.qik-anim-fade {
+    animation: qikDashFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qik-anim-row {
+    animation: qikPaperSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--row-delay, 0s) both;
+}
+
+.qik-anim-card {
+    animation: qikCardSlapIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0s) both;
+}
+
+/* Hormati preferensi aksesibilitas reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .qik-anim-fade,
+    .qik-anim-row,
+    .qik-anim-card {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}
