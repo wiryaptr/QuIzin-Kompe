@@ -25,8 +25,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $pageTitle }} | {{ $appName }}</title>
 
-    <link rel="preload" href="{{ asset('assets/fonts/VALVEOracle/VALVEOracle-Medium.ttf') }}" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="{{ asset('assets/fonts/Jost/Jost-400-Book.ttf') }}" as="font" type="font/ttf" crossorigin>
     <link rel="preload" as="image" href="{{ asset('assets/img/navbar-bg.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -8,8 +8,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/leaderboard.css') }}?v={{ filemtime(public_path('css/leaderboard.css')) }}">
-    <link rel="preload" href="{{ asset('assets/fonts/VALVEOracle/VALVEOracle-Medium.ttf') }}" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="{{ asset('assets/fonts/Jost/Jost-400-Book.ttf') }}" as="font" type="font/ttf" crossorigin>
     <link rel="preload" as="image" href="{{ asset('assets/img/navbar-bg.png') }}">
 </head>
 
