@@ -493,8 +493,3 @@ body {
     opacity: 0;
     transform: translateY(-6px);
 }
-
-.room-code {
-    color: var(--dl-infernus);
-    font-size: 1rem;
-}
