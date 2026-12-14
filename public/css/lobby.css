@@ -252,6 +252,11 @@ body {
     box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.28);
 }
 
+.room-code{
+    color:var(--dl-spirit);
+    font-size: 1rem;
+}
+
 .qik-copy-btn {
     background: var(--dl-york);
     color: var(--dl-black);
@@ -492,9 +497,4 @@ body {
 .qik-auto-dismiss.is-hiding {
     opacity: 0;
     transform: translateY(-6px);
-}
-
-.room-code {
-    color: var(--dl-infernus);
-    font-size: 1rem;
 }
