@@ -131,7 +131,7 @@ return $palettes[$fallbackIdx];
                     @endif
 
                     <div class="qik-room-meta">
-                        <span class="qik-meta-pill">KODE ROOM: <strong id="roomCodeText">{{ $room->code }}</strong></span>
+                        <span class="qik-meta-pill">KODE ROOM: <strong class="room-code" id="roomCodeText">{{ $room->code }}</strong></span>
                         <button type="button" id="copyCodeBtn" class="qik-copy-btn">SALIN KODE</button>
                         <span class="qik-meta-pill">STATUS: <strong id="roomStatusText">{{ strtoupper($room->status) }}</strong></span>
                         @if ($room->quiz)

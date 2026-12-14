@@ -252,7 +252,7 @@ body {
     box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.28);
 }
 
-.room-code{
+.room-code {
     color:var(--dl-spirit);
     font-size: 1rem;
 }
