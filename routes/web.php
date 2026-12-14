@@ -14,7 +14,6 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\QuizAIGenerateController;
 
-
 Route::get('/', function () {
     return view('welcome');
 });
@@ -88,4 +87,9 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/search/quizzes', [DashboardController::class, 'searchQuizzes'])->name('quizzes.search');
 });

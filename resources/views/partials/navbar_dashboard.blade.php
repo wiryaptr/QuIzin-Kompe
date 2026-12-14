@@ -41,6 +41,7 @@ $navAvatarUrl = ($navUser && !empty($navUser->avatar))
     @stack('styles')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="{{ asset('js/navbar_search.js') }}" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const drawer = document.getElementById('qikProfileDrawer');
@@ -124,18 +125,33 @@ $navAvatarUrl = ($navUser && !empty($navUser->avatar))
                 </ul>
 
                 {{-- ZONA TENGAH: Search Quizz --}}
-                <form action="{{ url('/dashboard') }}" method="GET" class="qik-search-box">
-                    <input
-                        type="text"
-                        name="q"
-                        value="{{ request('q') }}"
-                        class="qik-search-input"
-                        placeholder="Search..."
-                        aria-label="Search quizz">
-                    <button type="submit" class="qik-search-btn" title="Cari">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </button>
-                </form>
+                <div class="qik-search-wrapper position-relative" id="qikSearchWrapper">
+                    <form action="{{ url('/dashboard') }}" method="GET" class="qik-search-box" id="qikSearchForm">
+                        <input
+                            type="text"
+                            name="q"
+                            id="qikSearchInput"
+                            value="{{ request('q') }}"
+                            class="qik-search-input"
+                            placeholder="Cari judul quizz..."
+                            autocomplete="off"
+                            aria-label="Search quizz"
+                            data-search-url="{{ url('/search/quizzes') }}">
+
+                        @if(request('q'))
+                            <a href="{{ url('/dashboard') }}" class="qik-search-clear" title="Reset pencarian" aria-label="Reset pencarian">
+                                <i class="fa-solid fa-xmark"></i>
+                            </a>
+                        @endif
+
+                        <button type="submit" class="qik-search-btn" title="Cari">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+
+                    {{-- Dropdown Live Search --}}
+                    <div class="qik-search-dropdown" id="qikSearchDropdown" role="listbox" hidden></div>
+                </div>
             </div>
         </div>
     </nav>
