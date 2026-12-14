@@ -93,3 +93,27 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/search/quizzes', [DashboardController::class, 'searchQuizzes'])->name('quizzes.search');
 });
+
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        ['loc' => 'https://quizinkompe.web.id/', 'freq' => 'daily', 'priority' => '1.0'],
+        ['loc' => 'https://quizinkompe.web.id/room/join', 'freq' => 'weekly', 'priority' => '0.8'],
+        ['loc' => 'https://quizinkompe.web.id/login', 'freq' => 'monthly', 'priority' => '0.5'],
+        ['loc' => 'https://quizinkompe.web.id/register', 'freq' => 'monthly', 'priority' => '0.5'],
+    ];
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>';
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+
+    foreach ($urls as $u) {
+        $xml .= '<url>'
+        . '<loc>' . $u['loc'] . '</loc>'
+        . '<changefreq>' . $u['freq'] . '</changefreq>'
+        . '<priority>' . $u['priority'] . '</priority>'
+        . '</url>';
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200)->header('Content-Type', 'application/xml');
+});
