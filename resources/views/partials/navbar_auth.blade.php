@@ -24,6 +24,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $pageTitle }} | {{ $appName }}</title>
+    
+    <meta name="google-site-verification" content="i9lOJ9Yt8A5KndIXaO2emnmptp0R2Wq4oInipxhWIyI" />
+    <meta name="description" content="QuIzin Kompe adalah aplikasi kuis interaktif multiplayer real-time dengan generator soal otomatis berbasis AI.">
 
     <link rel="preload" href="{{ asset('assets/fonts/VALVEOracle/VALVEOracle-Medium.ttf') }}" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="{{ asset('assets/fonts/Jost/Jost-400-Book.ttf') }}" as="font" type="font/ttf" crossorigin>
