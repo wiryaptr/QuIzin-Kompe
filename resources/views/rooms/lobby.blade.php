@@ -117,7 +117,7 @@ return $palettes[$fallbackIdx];
                     <h1 class="qik-greet-heading">
                         HALO <span class="qik-greet-name">{{ $displayName }}</span>, MOHON DITUNGGU YA KARENA HOST BELUM MEMULAI SESI<br>
                         SEMOGA SUKSES!
-                    </h1>EMOGA SUKSES!
+                    </h1>
                     </h1>
                     @elseif ($room->status === 'active')
                     <h1 class="qik-greet-heading">
