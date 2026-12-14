@@ -38,16 +38,9 @@
             100% 100%);
     position: relative;
     z-index: 1;
-    min-height: calc(100vh - 82px);
-    padding: 2.5rem 1rem 5rem;
+    background: #6b6b6b;
+    padding: clamp(3.5rem, 6.5vw, 5rem) 0 clamp(5rem, 8vw, 6.5rem);
     overflow-x: visible;
-    background-color: #D9AE72;
-    background-image:
-        radial-gradient(rgba(107, 60, 7, 0.18) 1.2px, transparent 1.4px),
-        linear-gradient(180deg, #E6CA88 0%, #D9AE72 100%);
-    background-size: 14px 14px, 100% 100%;
-    background-position: 0 bottom, 0 0;
-    background-repeat: repeat, no-repeat;
 }
 
 .qik-auth--register::after {
@@ -57,16 +50,11 @@
     right: 0;
     bottom: calc(1px - var(--torn-h));
     height: var(--torn-h);
-    padding: 0;
-    background-color: #D9AE72;
-    background-image: radial-gradient(rgba(107, 60, 7, 0.18) 1.2px, transparent 1.4px);
-    background-size: 14px 14px;
-    background-position: 0 bottom;
-    background-repeat: repeat;
+    background: #6b6b6b;
     clip-path: var(--torn-edge);
     transform: scaleY(-1);
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
 }
 
 .qik-auth--register .qik-auth-stack {
