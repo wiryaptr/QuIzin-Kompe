@@ -212,6 +212,85 @@
     color: var(--dl-orange);
 }
 
+/* ---------- Navbar Search ---------- */
+.qik-search-wrapper {
+    position: relative;
+}
+
+.qik-search-clear {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 8px;
+    color: inherit;
+    opacity: 0.65;
+    text-decoration: none;
+}
+
+.qik-search-clear:hover {
+    opacity: 1;
+}
+
+.qik-search-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    min-width: 280px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 2px solid #0f172a;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 #0f172a;
+    z-index: 1050;
+    overflow: hidden;
+}
+
+.qik-search-item {
+    display: block;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.15s ease;
+}
+
+.qik-search-item:hover {
+    background-color: #f1f5f9;
+}
+
+.qik-search-item-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.qik-search-item-meta {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.qik-search-all {
+    width: 100%;
+    padding: 10px 14px;
+    border: 0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.qik-search-all:hover {
+    background: #e2e8f0;
+}
+
+.qik-search-empty,
+.qik-search-loading {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    color: #64748b;
+}
+
 /* ---------- Optimasi Mobile & Tablet Navbar Dashboard ---------- */
 @media (max-width: 991.98px) {
     .qik-navbar .navbar-toggler {
